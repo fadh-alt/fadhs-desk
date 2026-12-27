@@ -2029,7 +2029,6 @@ b.mono,.stp b{font-family:var(--f-body)!important;font-variant-numeric:tabular-n
 (function(){
 const AREAS={work:"Work",study:"Study",fyp:"FYP",idp:"IDP",src:"SRC",personal:"Personal",extg:"Google",extm:"Outlook"};
 const COLLS=["tasks","events","milestones","routines","projects","classes","refs","logbook","pages","docs","plans","cats","tx","goals","trips","workouts","worklog","prefs"];
-const PRIVATE=new Set(["plans","cats","tx","goals","trips","workouts","worklog","prefs"]);
 const S={tasks:{},events:{},milestones:{},routines:{},projects:{},classes:{},refs:{},logbook:{},pages:{},docs:{},plans:{},cats:{},tx:{},goals:{},trips:{},workouts:{},worklog:{},prefs:{}};
 const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -2157,17 +2156,20 @@ async function init(){
     render();afterLoad();return;
   }
   db=ns;mode="db";
-  const pending=new Set(COLLS);
+  const pending=new Set(COLLS),failed=new Set();
   setNote("load","<span>Loading your desk…</span>","info");
   const timer=setTimeout(()=>{if(pending.size)setNote("load","<span>Your saved data can't be reached yet. What you see may be out of date.</span>");},10000);
   COLLS.forEach(c=>{
     db.collection(c).onSnapshot(snap=>{
-      const m={};snap.docs.forEach(d=>{m[d.id]=d.data();});S[c]=m;
+      const m={};snap.docs.forEach(d=>{m[d.id]=d.data();});S[c]=m;failed.delete(c);
       const was=loaded;if(!snap.metadata.fromCache&&pending.has(c)){pending.delete(c);if(!pending.size){clearTimeout(timer);loaded=true;setNote("load",null);}}
       render();if(loaded&&!was)afterLoad();
     },err=>{
-      const was=loaded;pending.delete(c);if(!pending.size){clearTimeout(timer);loaded=true;}
-      if(PRIVATE.has(c)){if(!pending.size)setNote("load",null);}else setNote("load","<span>Some data could not load ("+esc(c)+"). Reload the page to try again.</span>");render();if(loaded&&!was)afterLoad();
+      const was=loaded;pending.delete(c);failed.add(c);if(!pending.size)clearTimeout(timer);
+      /* only the owner can read this database, so a visitor is refused every collection */
+      if(failed.size===COLLS.length){readOnly=true;loaded=true;setNote("load","<span>This dash-io is private. Only its owner can see what is in it. If it is yours, sign in to claude.ai with your account and reload.</span>","info");render();return;}
+      if(!pending.size)loaded=true;
+      setNote("load","<span>Some data could not load ("+esc(c)+"). Reload the page to try again.</span>");render();if(loaded&&!was)afterLoad();
     });
   });
 }
