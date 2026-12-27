@@ -1,7 +1,7 @@
 {
   "name": "dash-io",
   "short_name": "dash-io",
-  "description": "Your personal desk: tasks, calendar, timetable, projects and music.",
+  "description": "Your year, money, goals, work, workouts, trips and prayer times in one place.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
