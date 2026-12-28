@@ -1453,6 +1453,7 @@ dialog::backdrop{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .cu-r b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cu-r small{color:var(--muted);font-size:12.5px}
 .cu-r em{font-style:normal;color:var(--ink2);font-size:13px;white-space:nowrap}
+.cu-r[hidden]{display:none}
 .cu-r em.now{color:var(--lamp)}
 .cu-r:hover b{color:var(--lamp)}
 .mini-l{display:flex;flex-direction:column;gap:8px;font-size:13.5px}
@@ -1511,7 +1512,8 @@ b.in{color:var(--ok)}
 .slt.on{background:var(--grad)}
 .slt.on span,.slt.on b,.slt.on small{color:var(--on-grad)}
 .hj{color:var(--muted);font-size:13px}
-.ov{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.ov{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.ov-c>.card:last-child{flex:1 0 auto}
 .hero-side{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
 .ov-evs{display:flex;flex-direction:column}
 .ov-ev{display:grid;grid-template-columns:52px 4px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border:0;background:none;color:var(--ink);text-align:left;font:400 14px/1.35 var(--f-body);cursor:pointer}
@@ -1583,7 +1585,10 @@ b.in{color:var(--ok)}
 @media (hover:none){.fine{display:none}.coarse{display:inline}}
 .lgs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .lg{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);font:500 13px/1 var(--f-body);cursor:pointer;transition:opacity .2s}
-.lg.off{opacity:.42;text-decoration:line-through}
+.lg.off{background:none;border-style:dashed;color:var(--muted)}
+.lg.off i{opacity:.35}
+.lg svg{flex:none}
+.lg.all{background:none;border-color:transparent;color:var(--lamp)}
 .lg.nt{cursor:default}
 .lg em{font-style:normal;color:var(--muted)}
 .lg .swk,.cat-r .swk{width:14px;height:10px;border-radius:4px;background:var(--a)}
@@ -1628,6 +1633,53 @@ b.in{color:var(--ok)}
 .view.enter .yr-row{animation:rise .4s var(--ease) both;animation-delay:calc(.12s + var(--i,0)*.025s)}
 .view.enter .yb{animation:growX .55s var(--ease) both;animation-delay:.35s;transform-origin:left}
 .yr-g.nx{animation:slN .35s var(--ease)}.yr-g.pv-y{animation:slP .35s var(--ease)}
+
+/* holidays, and things that are done */
+:root{--hol:#ff9d8a;--holb:rgba(255,157,138,.13)}
+:root[data-mode="light"]{--hol:#b0432c;--holb:rgba(214,84,54,.11)}
+.yc.ho{background:var(--holb);border-color:color-mix(in srgb,var(--hol) 34%,transparent)}
+.yc.ho>span{color:var(--hol);font-weight:500}
+.yc.td.ho{border-color:var(--lamp)}
+.yc.sc::after{content:"";position:absolute;left:3px;right:3px;bottom:2px;height:3px;border-radius:2px;background:color-mix(in srgb,var(--ink) 26%,transparent)}
+.yho{position:absolute;top:calc(var(--l)*18px);height:17px;padding:0 5px;box-sizing:border-box;font:500 11px/17px var(--f-body);color:var(--hol);white-space:nowrap;pointer-events:none}
+.yho.yhr{text-align:right}
+.yho.sp{color:var(--ink2)}
+.yb.dn{background:color-mix(in srgb,var(--a,var(--ink)) 20%,var(--solid));background-clip:padding-box;color:var(--muted);font-weight:500}
+.yb.dn span{text-decoration:line-through}
+.yb.k-goal.dn{background:color-mix(in srgb,var(--p1,var(--ink)) 22%,var(--solid));background-clip:padding-box;color:var(--muted)}
+.ye.dl.dd{background:var(--muted);opacity:.6}
+.ye.spd{background:none;border:1.5px solid var(--ink2);border-radius:50%}
+.lg .k-hol{background:var(--hol)}
+.lg .k-sch{height:3px;border-radius:2px;background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.np-r{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-width:0}
+.np-r .cu-r{border:0;min-width:0}
+.np-r .wo-c{flex:none}
+.np-r.dn b,.ov-ev.dn b,.ev.dn{text-decoration:line-through}
+.np-r.dn .cu-r{opacity:.55}
+.ev.dn{color:var(--muted);border-left-color:color-mix(in srgb,var(--a) 45%,transparent)}
+.ev.hol1{border-left:2px solid var(--hol);color:var(--hol)}
+.ev.hol2{border-left:2px solid var(--muted);color:var(--ink2)}
+.cell.ho:not(.today) .n{color:var(--hol)}
+.cu-r.hol>i{background:var(--hol)}
+.cu-r.past{opacity:.5}
+.hol-s .field{height:36px;padding:0 10px;min-width:150px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ag-ho{display:flex;align-items:center;gap:10px;padding:8px 12px;margin-bottom:8px;border-radius:10px;background:var(--holb);font-size:13.5px}
+.ag-ho i{width:8px;height:8px;border-radius:50%;background:var(--hol);flex:none}
+.ag-ho b{font-weight:500;min-width:0}
+.ag-ho span{margin-left:auto;color:var(--ink2);font-size:12.5px;text-align:right}
+.ag-ho.sp{background:var(--sunk)}.ag-ho.sp i{background:var(--muted)}
+.mm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mm-h{text-align:center;font-size:12px;color:var(--muted);padding-bottom:4px}
+.mm-d{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:40px;border:0;border-radius:10px;background:none;color:var(--ink);font:400 13.5px/1 var(--f-body);font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .15s}
+.mm-d:hover{background:var(--accent-soft)}
+.mm-d.out{opacity:.35}
+.mm-d.ho{color:var(--hol);background:var(--holb)}
+.mm-d.on{background:var(--lamp);color:var(--lamp-ink);font-weight:500}
+.mm-d i{display:flex;gap:3px;height:4px}
+.mm-d u{width:4px;height:4px;border-radius:50%;background:var(--a)}
+.mm-d u.dn{opacity:.4}
+.mm-d.on u{background:var(--lamp-ink)}
 
 /* prayer */
 .pr-top{padding:0!important;overflow:hidden}
@@ -1794,7 +1846,7 @@ button.cat-r{cursor:pointer}
 .stats-row .stat-row{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:16px 20px;box-shadow:var(--glass-shadow)}
 
 /* phone and small tablets */
-@media (max-width:1240px){.seg-b svg:first-child{display:none}.seg-b{padding:0 12px}.top-r .round.opt{display:none}.ov{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ov-c:first-child{grid-row:span 2}}
+@media (max-width:1240px){.seg-b svg:first-child{display:none}.seg-b{padding:0 12px}.top-r .round.opt{display:none}.ov{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media (max-width:1060px){.tb-t{display:none}}
 @media (max-width:900px){
   .main{padding:0 16px calc(104px + env(safe-area-inset-bottom,0px))}
@@ -1812,7 +1864,6 @@ button.cat-r{cursor:pointer}
   .menu.add{min-width:0}
   body.sheet-on::after{content:"";position:fixed;inset:0;z-index:55;background:rgba(5,7,12,.5);animation:fadein .25s}
   .ov,.two,.mo-g,.wk-top{grid-template-columns:minmax(0,1fr)}
-  .ov-c:first-child{grid-row:auto}
   .figs{grid-template-columns:1fr 1fr;gap:12px}.figs .card:first-child{grid-column:1/-1}
   .figs .card>b{font-size:26px}
   .kb{grid-template-columns:minmax(0,1fr)}
@@ -2231,14 +2282,14 @@ function progress(k){
 const msArea=m=>m.project==="idp"?"idp":(isCustom(m.project)?m.project:"fyp");
 function dayItems(d){
   const out=[];const wd=parse(d).getDay();
-  events().forEach(e=>{if(e.date===d)out.push({kind:"Event",coll:"events",id:e.id,title:e.title,area:areaOf(e.area),time:e.start||"",end:e.end||"",extra:e.location||""});});
+  events().forEach(e=>{if(e.date===d)out.push({kind:"Event",coll:"events",id:e.id,title:e.title,area:areaOf(e.area),time:e.start||"",end:e.end||"",extra:e.location||"",done:d<TODAY});});
   routines().forEach(r=>{if(Array.isArray(r.days)&&r.days.includes(wd))out.push({kind:"Routine",coll:"routines",id:r.id,title:r.title,area:areaOf(r.area),time:r.time||""});});
   classes().forEach(c=>{if(Number(c.day)===wd)out.push({kind:"Class",coll:"classes",id:c.id,title:c.title,area:"personal",label:c.type||"Class",color:clsColor(c),time:c.start||"",end:c.end||"",extra:c.room||""});});
   tasks().forEach(t=>{if(t.due===d)out.push({kind:"Task due",coll:"tasks",id:t.id,title:t.title,area:areaOf(t.area),time:"",done:!!t.done});});
   milestones().forEach(m=>{if(m.due===d)out.push({kind:"Milestone",coll:"milestones",id:m.id,title:m.title,area:msArea(m),time:"",done:m.status==="done"});});
   ["fyp","idp"].forEach(k=>{const p=S.projects[k];if(p&&p.deadline===d)out.push({kind:"Final deadline",coll:"projects",id:k,title:project(k).title,area:k,time:""});});
   customPages().forEach(p=>{if(p.deadline===d)out.push({kind:"Deadline",coll:"pages",id:p.id,title:p.title,area:p.id,time:""});});
-  spans().forEach(p=>{if(p.start<=d&&p.end>=d)out.push({kind:p.kind==="trip"?"Trip":p.kind==="off"?"Day off":p.kind==="goal"?"Goal work":"Plan",coll:p.coll,id:p.id,title:p.title,area:p.area,time:"",label:p.start===p.end?(p.kind==="trip"?"Trip":areaName(p.area)):"Day "+(daysBetween(p.start,d)+1)+" of "+(daysBetween(p.start,p.end)+1)});});
+  spans().forEach(p=>{if(p.start<=d&&p.end>=d)out.push({kind:p.kind==="trip"?"Trip":p.kind==="off"?"Day off":p.kind==="goal"?"Goal work":"Plan",coll:p.coll,id:p.id,title:p.title,area:p.area,time:"",done:p.done,label:p.start===p.end?(p.kind==="trip"?"Trip":areaName(p.area)):"Day "+(daysBetween(p.start,d)+1)+" of "+(daysBetween(p.start,p.end)+1)});});
   trips().forEach(t=>(t.items||[]).forEach(x=>{if(x.day===d&&x.t)out.push({kind:"Trip",coll:"trips",id:t.id,title:x.x,area:"trip",time:x.t,label:t.title});}));
   workouts().forEach(w=>{if(w.date===d)out.push({kind:"Workout",coll:"workouts",id:w.id,title:wName(w),area:"fit",time:w.time||"",label:w.mins?w.mins+" min":"Workout",done:w.state==="done"});});
   if(typeof extItems==="function")extItems(d).forEach(x=>out.push(x));
@@ -2453,10 +2504,10 @@ function renderCalendar(){
   let h=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>'<div class="dow">'+d+'</div>').join("");
   for(let i=0;i<cells;i++){
     const d=new Date(y,mo,1-offset+i);const s=ymd(d);
-    const items=dayItems(s).filter(it=>!it.done&&it.coll!=="classes");
-    const labels=items.slice(0,2).map(it=>'<span class="ev a-'+it.area+'">'+esc(it.title)+'</span>').join("");
-    const full=items.map(it=>(it.time?it.time+"  ":"")+calTitle(it)).join("\n");
-    h+='<button type="button" class="cell'+(d.getMonth()!==mo?" out":"")+(s===TODAY?" today":"")+(s===ui.selDay?" sel":"")+'" data-act="day" data-d="'+s+'"'+(full?' title="'+esc(full)+'"':"")+' aria-label="'+fmtShort(s)+(items.length?": "+esc(items.map(it=>it.title).join(", ")):", nothing planned")+'"><span class="n">'+d.getDate()+'</span><span class="evs">'+labels+'</span>'+(items.length>2?'<span class="more">+'+(items.length-2)+' more</span>':"")+'</button>';
+    const hs=holOn(s),items=hs.map(o=>({hol:1,title:holName(o),kind:"Public holiday"})).concat(spdOn(s).map(o=>({hol:2,title:o.name,kind:"Special day"})),dayItems(s).filter(it=>it.coll!=="classes"&&!(it.coll==="routines"&&s<TODAY)).sort((a,b)=>(a.done?1:0)-(b.done?1:0)));
+    const labels=items.slice(0,2).map(it=>'<span class="ev'+(it.hol?" hol"+it.hol:" a-"+it.area)+(it.done?" dn":"")+'">'+esc(it.title)+'</span>').join("");
+    const full=items.map(it=>(it.time?it.time+"  ":"")+(it.hol?it.title:calTitle(it))+(it.done?" (done)":"")).join("\n");
+    h+='<button type="button" class="cell'+(d.getMonth()!==mo?" out":"")+(hs.length?" ho":"")+(s===TODAY?" today":"")+(s===ui.selDay?" sel":"")+'" data-act="day" data-d="'+s+'"'+(full?' title="'+esc(full)+'"':"")+' aria-label="'+fmtShort(s)+(items.length?": "+esc(items.map(it=>it.title).join(", ")):", nothing planned")+'"><span class="n">'+d.getDate()+'</span><span class="evs">'+labels+'</span>'+(items.length>2?'<span class="more">+'+(items.length-2)+' more</span>':"")+'</button>';
   }
   document.getElementById("cal").innerHTML=h;
 }
@@ -2498,7 +2549,7 @@ function renderAgenda(){
     const key=i.coll+":"+i.id;const open=ui.calOpen===key;
     return '<div class="ag-row a-'+i.area+(past?" past":"")+'"'+(i.color?' style="--a:var(--c'+i.color+')"':"")+'><span class="time">'+(i.time?i.time+(i.end?"<br>"+i.end:""):"All day")+'</span>'+
       '<div class="t"><i class="dot"></i><div style="min-width:0"><div class="title"'+(i.done?' style="text-decoration:line-through"':"")+'>'+esc(i.title)+'</div><div class="kind">'+i.kind+' · '+esc(i.label||areaName(i.area))+(i.extra?" · "+esc(i.extra):"")+'</div></div></div>'+
-      '<span style="display:flex">'+(i.coll==="ext"?"":'<button class="icon-btn" type="button" data-act="cal-menu" data-k="'+esc(key)+'" aria-expanded="'+open+'" aria-label="Add to my calendar" title="Add to my calendar">'+CAL_SVG+'</button>')+
+      '<span style="display:flex;align-items:center;gap:2px">'+(i.coll==="plans"||(i.coll==="trips"&&!i.time)?tickBtn(i):"")+(i.coll==="ext"?"":'<button class="icon-btn" type="button" data-act="cal-menu" data-k="'+esc(key)+'" aria-expanded="'+open+'" aria-label="Add to my calendar" title="Add to my calendar">'+CAL_SVG+'</button>')+
       '<button class="icon-btn" type="button" '+editAct+' aria-label="'+(i.coll==="ext"?"Open in "+esc(i.kind):"Edit")+'">'+(i.coll==="ext"?"↗":PEN)+'</button></span></div>'+
       (open?'<div class="addcal"><span>Add to:</span><a href="'+esc(googleUrl(i,d))+'" target="_blank" rel="noopener">Google Calendar</a><a href="'+esc(outlookUrl(i,d))+'" target="_blank" rel="noopener">Outlook</a>'+
         '<span class="hint">'+(i.coll==="routines"||i.coll==="classes"?"Google adds it as a weekly repeat. Outlook adds this one day only.":"Opens your calendar with this filled in. Press Save there and it syncs to your phone.")+'</span></div>':"");
@@ -2508,6 +2559,7 @@ function renderAgenda(){
   timed.forEach(i=>{if(!nowShown&&i.time>nowT){h+='<div class="now-line">Now '+nowT+'</div>';nowShown=true;}h+=row(i);});
   if(!nowShown&&timed.length)h+='<div class="now-line">Now '+nowT+'</div>';
   if(!items.length)h='<div class="empty">'+(loaded?"Nothing planned. Add an event or a routine.":"Loading…")+'</div>';
+  const sc=schOn(d);h=holOn(d).map(o=>'<div class="ag-ho"><i></i><b>'+esc(holName(o))+'</b><span>Public holiday'+(o.maybe?", date may change":"")+'</span></div>').join("")+spdOn(d).map(o=>'<div class="ag-ho sp"><i></i><b>'+esc(o.name)+'</b><span>Special day</span></div>').join("")+(sc?'<div class="ag-ho sp"><i></i><b>'+esc(sc)+'</b><span>School holidays</span></div>':"")+h;
   const sl=solat(d).t;h='<button type="button" class="ag-sl" data-act="go" data-view="prayer" title="Prayer times">'+FARD.map(k=>'<span>'+(k==="dhuhr"&&parse(d).getDay()===5?"Jumaat":SOLAT.find(x=>x[0]===k)[1])+' <b class="mono">'+sl[k]+'</b></span>').join("")+'</button>'+h;
   document.getElementById("agenda").innerHTML=h;
 }
@@ -5500,7 +5552,7 @@ function nearestZone(){
 }
 
 /* ---------- overview ---------- */
-function nowPlans(){return spans().filter(p=>p.end>=TODAY).sort((a,b)=>a.start.localeCompare(b.start));}
+function nowPlans(){return spans().filter(p=>p.end>=TODAY&&!p.done).sort((a,b)=>a.start.localeCompare(b.start));}
 function renderOverview(){
   const n=klNow(),el=document.getElementById("ovGrid");if(!el)return;
   drawDayLine("dayLine",n.d);document.getElementById("daySolat").innerHTML=solatRow(n.d)+(pref("prayer").zone||readOnly?"":'<button class="zl" type="button" data-act="go" data-view="prayer">Times for Kuala Lumpur. Set your zone</button>');
@@ -5508,8 +5560,8 @@ function renderOverview(){
   /* today */
   const its=dayItems(TODAY).filter(i=>i.coll!=="tasks"),nowT=nowHM(),tk=tasks().filter(t=>(t.due===TODAY)||(!t.done&&isDate(t.due)&&t.due<TODAY)).sort((a,b)=>(a.done?1:0)-(b.done?1:0)||a.due.localeCompare(b.due));
   const ed={events:"event",routines:"routine",classes:"class",milestones:"milestone",plans:"plan",trips:"trip",workouts:"workout"};
-  const evs=its.map(i=>'<button type="button" class="ov-ev a-'+i.area+(i.done||(i.time&&(i.end||i.time)<nowT)?" past":"")+'"'+(i.color?' style="--a:var(--c'+i.color+')"':"")+(ed[i.coll]?' data-act="edit" data-kind="'+ed[i.coll]+'" data-id="'+esc(i.id)+'"':' data-act="go" data-view="month"')+'><span class="mono">'+(i.time||"All day")+'</span><i></i><span class="evt"><b>'+esc(i.title)+'</b><small>'+esc([i.end?"until "+i.end:"",i.extra,i.label||(i.kind==="Event"?areaName(i.area):i.kind)].filter(Boolean).join(" · "))+'</small></span></button>').join("");
-  const today='<section class="card ov-today"><div class="card-head"><h2>Today</h2><button class="btn small ghost" type="button" data-act="go" data-view="month">Open calendar</button></div>'+(evs?'<div class="ov-evs">'+evs+'</div>':"")+
+  const evs=its.map(i=>'<button type="button" class="ov-ev a-'+i.area+(i.done||(i.time&&(i.end||i.time)<nowT)?" past":"")+(i.done?" dn":"")+'"'+(i.color?' style="--a:var(--c'+i.color+')"':"")+(ed[i.coll]?' data-act="edit" data-kind="'+ed[i.coll]+'" data-id="'+esc(i.id)+'"':' data-act="go" data-view="month"')+'><span class="mono">'+(i.time||"All day")+'</span><i></i><span class="evt"><b>'+esc(i.title)+'</b><small>'+esc([i.end?"until "+i.end:"",i.extra,i.label||(i.kind==="Event"?areaName(i.area):i.kind)].filter(Boolean).join(" · "))+'</small></span></button>').join("");
+  const today='<section class="card ov-today"><div class="card-head"><h2>Today</h2><button class="btn small ghost" type="button" data-act="go" data-view="month">Open calendar</button></div>'+holOn(TODAY).map(o=>'<div class="ag-ho"><i></i><b>'+esc(holName(o))+'</b><span>Public holiday</span></div>').join("")+(evs?'<div class="ov-evs">'+evs+'</div>':"")+
     (tk.length?'<div class="group">'+tk.slice(0,7).map(taskRow).join("")+'</div>'+(tk.length>7?'<div class="muted cap">'+(tk.length-7)+' more in Month and tasks</div>':""):"")+(!evs&&!tk.length?'<div class="empty">Nothing scheduled and nothing due. Add a task below or drag out a plan on the Year page.</div>':"")+
     '<form class="inl" data-sf="today"><input class="field" id="ovAdd" name="title" maxlength="160" placeholder="Add a task for today" aria-label="Add a task for today" autocomplete="off"><button class="btn" type="submit">Add</button></form></section>';
   /* money */
@@ -5523,46 +5575,120 @@ function renderOverview(){
   const goal=g?(()=>{const s=gStat(g);return '<section class="card ov-goal"><div class="card-head"><h2>Main goal</h2><button class="btn small ghost" type="button" data-act="go" data-view="goals">All goals</button></div><div class="orbit-g">'+goalOrbit(s.pct)+'<div><b>'+esc(g.title)+'</b><small>'+gFig(g,s)+'</small><small>'+gPace(g,s)+'</small></div></div>'+(g.kind==="steps"||g.auto==="saved"?"":'<button class="btn small" type="button" data-act="x-gadd" data-id="'+g.id+'">Add progress</button>')+'</section>';})():
     '<section class="card"><div class="card-head"><h2>Main goal</h2></div><p class="empty">Pick one thing the year is about, like savings, a certificate or a trip.</p><div class="rowb"><button class="btn small primary" type="button" data-act="x-add" data-kind="goal">Set a goal</button></div></section>';
   /* coming up */
-  const up=nowPlans().slice(0,5),dls=nextDeadline().filter(x=>daysBetween(TODAY,x.due)<=60).slice(0,4);
-  const list=up.map(p=>({t:p.title,a:p.area,d:p.start,now:p.start<=TODAY,s:p.start<=TODAY?"until "+shortDate(p.end):shortDate(p.start)+(p.end!==p.start?" to "+shortDate(p.end):""),n:p.start<=TODAY?"Now":daysBetween(TODAY,p.start)+"d",act:'data-act="edit" data-kind="'+(p.coll==="trips"?"trip":"plan")+'" data-id="'+p.id+'"'})).concat(dls.map(x=>({t:x.title,a:x.area,d:x.due,s:"Due "+shortDate(x.due),n:x.due===TODAY?"Today":daysBetween(TODAY,x.due)+"d",act:'data-act="go" data-view="month"'}))).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,6);
-  const coming='<section class="card"><div class="card-head"><h2>Coming up</h2><button class="btn small ghost" type="button" data-act="go" data-view="year">Year</button></div>'+(list.length?'<div class="cu">'+list.map(x=>'<button type="button" class="cu-r a-'+x.a+'" '+x.act+'><i></i><span><b>'+esc(x.t)+'</b><small>'+x.s+'</small></span><em class="mono'+(x.now?" now":"")+'">'+x.n+'</em></button>').join("")+'</div>':'<p class="empty">No plans or deadlines ahead yet.</p>')+'</section>';
+  const up=nowPlans().slice(0,8),dls=nextDeadline().filter(x=>daysBetween(TODAY,x.due)<=60).slice(0,8);
+  const list=up.map(p=>({t:p.title,a:p.area,d:p.start,now:p.start<=TODAY,s:p.start<=TODAY?"until "+shortDate(p.end):shortDate(p.start)+(p.end!==p.start?" to "+shortDate(p.end):""),n:p.start<=TODAY?"Now":daysBetween(TODAY,p.start)+"d",act:'data-act="edit" data-kind="'+(p.coll==="trips"?"trip":"plan")+'" data-id="'+p.id+'"'})).concat(dls.map(x=>({t:x.title,a:x.area,d:x.due,s:"Due "+shortDate(x.due),n:x.due===TODAY?"Today":daysBetween(TODAY,x.due)+"d",act:'data-act="go" data-view="month"'}))).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,10);
+  const coming='<section class="card"><div class="card-head"><h2>Coming up</h2><button class="btn small ghost" type="button" data-act="go" data-view="year">Year</button></div>'+(list.length?'<div class="cu">'+list.map((x,i)=>'<button type="button" class="cu-r a-'+x.a+'" '+x.act+(i>4?" hidden":"")+'><i></i><span><b>'+esc(x.t)+'</b><small>'+x.s+'</small></span><em class="mono'+(x.now?" now":"")+'">'+x.n+'</em></button>').join("")+'</div>':'<p class="empty">No plans or deadlines ahead yet.</p>')+'</section>';
   /* body */
   const wk=weekDays(TODAY),ws=workouts(),tgt=Number(pref("fitness").target)||4,dn=ws.filter(w=>w.state==="done"&&wk.includes(w.date)).length;
   const fit='<section class="card"><div class="card-head"><h2>Workouts this week</h2><button class="btn small ghost" type="button" data-act="go" data-view="fitness">Open</button></div>'+weekDots(wk,ws)+'<div class="muted cap">'+dn+' of '+tgt+' done</div></section>';
-  el.innerHTML='<div class="ov-c">'+today+'</div><div class="ov-c">'+money+'<section class="card">'+weekStrip()+'</section></div><div class="ov-c">'+goal+coming+fit+'</div>';
+  const nh=nextHols(3),hol='<section class="card"><div class="card-head"><h2>Next holidays</h2>'+(holState()?'<button class="btn small ghost" type="button" data-act="go" data-view="year">All</button>':holPick("holStO"))+'</div><div class="cu">'+nh.map(holRow).join("")+'</div></section>';
+  ovPlace(el,[["today",today],["money",money],["goal",goal],["week",'<section class="card">'+weekStrip()+'</section>'],["coming",coming],["month",miniMonth()],["hol",hol],["fit",fit]]);
 }
+/* this month at a glance: holidays, busy days and today */
+function miniMonth(){
+  const y=Number(TODAY.slice(0,4)),mo=Number(TODAY.slice(5,7))-1,o=(new Date(y,mo,1).getDay()+6)%7,dim=new Date(y,mo+1,0).getDate(),n=Math.ceil((o+dim)/7)*7;let h="";
+  for(let i=0;i<n;i++){const s=ymd(new Date(y,mo,1-o+i)),its=dayItems(s).filter(x=>x.coll!=="classes"&&x.coll!=="routines"),ho=holOn(s),out=s.slice(0,7)!==TODAY.slice(0,7),op=its.filter(x=>!x.done),tt=ho.map(holName).concat(its.map(x=>x.title+(x.done?" (done)":"")));
+    h+='<button type="button" class="mm-d'+(out?" out":"")+(ho.length?" ho":"")+(s===TODAY?" on":"")+'" data-act="x-holday" data-d="'+s+'"'+(tt.length?' title="'+esc(tt.join("\n"))+'"':"")+' aria-label="'+esc(fmtShort(s)+(tt.length?": "+tt.join(", "):""))+'"><span>'+Number(s.slice(8))+'</span><i>'+(op.length?op:its).slice(0,3).map(x=>'<u class="a-'+x.area+(x.done?" dn":"")+'"></u>').join("")+'</i></button>';}
+  return '<section class="card"><div class="card-head"><h2>'+MONTHS[mo]+" "+y+'</h2><button class="btn small ghost" type="button" data-act="go" data-view="month">Month</button></div><div class="mm">'+["M","T","W","T","F","S","S"].map(d=>'<span class="mm-h">'+d+'</span>').join("")+h+'</div></section>';
+}
+/* put the cards where they fit, so no column ends far above the others */
+const ovA={};
+function ovPlace(el,cards){
+  const w=getComputedStyle(el).gridTemplateColumns.split(" ").map(parseFloat),n=el.clientWidth?w.length:1;
+  el.innerHTML='<div class="ov-c"></div>'.repeat(n);const col=[...el.children],N=cards.map(([k,h])=>{const t=document.createElement("template");t.innerHTML=h;return t.content.firstElementChild;});
+  if(n<2){N.forEach(x=>col[0].append(x));return;}
+  const H=[0,1].map(c=>{N.forEach(x=>col[c].append(x));return N.map(x=>x.offsetHeight+18);}),fix=n>2?[0,1,2]:[0,1],free=N.length-fix.length;
+  const score=a=>{const t=Array(n).fill(0);a.forEach((c,i)=>t[c]+=H[c?1:0][i]);return Math.max(...t)*2-Math.min(...t);};
+  let best=null,bs=1e9;for(let q=0;q<n**free;q++){const a=fix.slice();let r=q;for(let i=0;i<free;i++){a.push(r%n);r=Math.floor(r/n);}const s=score(a);if(s<bs){bs=s;best=a;}}
+  const was=ovA[n];if(was&&was.length===best.length&&score(was)<=bs+140)best=was;ovA[n]=best;
+  N.forEach((x,i)=>col[best[i]].append(x));
+  /* a taller column next door? show a few more of what is coming up */
+  const t=Array(n).fill(0);best.forEach((c,i)=>t[c]+=H[c?1:0][i]);const ci=cards.findIndex(c=>c[0]==="coming");let gap=Math.max(...t)-t[best[ci]];N[ci].querySelectorAll(".cu-r[hidden]").forEach(b=>{if(gap>=58){b.hidden=false;gap-=58;}});
+}
+
+/* ---------- holidays ----------
+   2027: Prime Minister's Department list by state (as published by FMM, GI/15/2026) and the Education Ministry's 2027 calendar.
+   Row: date | name | states ("*" everyone, "-X" everyone but X) | f = festival, still shown as a special day in states where it isn't a holiday | ~ = date can still change */
+const HST={KUL:"Kuala Lumpur",LBN:"Labuan",PJY:"Putrajaya",JHR:"Johor",KDH:"Kedah",KTN:"Kelantan",MLK:"Melaka",NGS:"Negeri Sembilan",PHG:"Pahang",PRK:"Perak",PLS:"Perlis",PNG:"Pulau Pinang",SBH:"Sabah",SWK:"Sarawak",SGR:"Selangor",TRG:"Terengganu"};
+const NYD="KUL LBN PJY MLK NGS PHG PRK PNG SBH SWK SGR",NUZ="KUL LBN PJY KTN PHG PRK PLS PNG SGR TRG";
+const HOL={
+2026:["01-01|New Year's Day|"+NYD,"01-14|Negeri Sembilan ruler's birthday|NGS","01-17|Israk and Mikraj|KDH NGS PLS TRG|f","02-01|Thaipusam|KUL PJY JHR NGS PRK PNG SGR|f","02-01|Federal Territory Day|KUL LBN PJY","02-17|Chinese New Year|*","02-18|Chinese New Year|*","02-19|First day of Ramadan|JHR KDH|f","02-20|Declaration of Independence Day|MLK","03-04|Sultan of Terengganu's installation|TRG","03-07|Nuzul Al-Quran|"+NUZ+"|f","03-21|Hari Raya Aidilfitri|*","03-22|Hari Raya Aidilfitri|*","03-23|Sultan of Johor's birthday|JHR","03-30|Sabah governor's birthday|SBH","04-03|Good Friday|SBH SWK|f","04-26|Sultan of Terengganu's birthday|TRG","05-01|Labour Day|*","05-17|Raja of Perlis's birthday|PLS","05-22|Pahang Hol Day|PHG","05-26|Arafah Day|KTN TRG|f","05-27|Hari Raya Haji|*","05-28|Hari Raya Haji|KDH KTN PLS TRG","05-30|Pesta Kaamatan|SBH LBN|f","05-31|Pesta Kaamatan|SBH LBN|f","05-31|Wesak Day|*","06-01|Agong's birthday|*","06-01|Gawai Dayak|SWK|f","06-02|Gawai Dayak|SWK|f","06-17|Awal Muharam|*","06-21|Sultan of Kedah's birthday|KDH","07-07|George Town Heritage Day|PNG","07-11|Penang governor's birthday|PNG","07-21|Sultan Iskandar Hol Day|JHR","07-22|Sarawak Day|SWK","07-31|Sultan of Pahang's birthday|PHG","08-24|Melaka governor's birthday|MLK","08-25|Maulidur Rasul|*","08-31|National Day|*","09-16|Malaysia Day|*","09-29|Sultan of Kelantan's birthday|KTN","09-30|Sultan of Kelantan's birthday|KTN","10-10|Sarawak governor's birthday|SWK","11-06|Sultan of Perak's birthday|PRK","11-08|Deepavali|-SWK|f","12-11|Sultan of Selangor's birthday|SGR","12-24|Christmas Eve|SBH|f","12-25|Christmas Day|*"],
+2027:["01-01|New Year's Day|"+NYD,"01-06|Israk and Mikraj|KDH NGS PLS TRG|f","01-14|Negeri Sembilan ruler's birthday|NGS","01-22|Thaipusam|KUL PJY JHR NGS PRK PNG SGR|f","02-01|Federal Territory Day|KUL LBN PJY","02-06|Chinese New Year|*","02-07|Chinese New Year|*","02-08|First day of Ramadan|JHR KDH|f~","02-20|Declaration of Independence Day|MLK","02-24|Nuzul Al-Quran|"+NUZ+"|f","03-04|Sultan of Terengganu's installation|TRG","03-10|Hari Raya Aidilfitri|*|~","03-11|Hari Raya Aidilfitri|*|~","03-12|Hari Raya Aidilfitri|MLK|~","03-23|Sultan of Johor's birthday|JHR","03-26|Good Friday|SBH SWK|f","03-30|Sabah governor's birthday|SBH","04-26|Sultan of Terengganu's birthday|TRG","05-01|Labour Day|*","05-16|Arafah Day|KTN TRG|f","05-17|Hari Raya Haji|*|~","05-17|Raja of Perlis's birthday|PLS","05-18|Hari Raya Haji|KDH KTN PLS TRG|~","05-20|Wesak Day|*","05-22|Pahang Hol Day|PHG","05-30|Pesta Kaamatan|SBH LBN|f","05-31|Pesta Kaamatan|SBH LBN|f","06-01|Gawai Dayak|SWK|f","06-02|Gawai Dayak|SWK|f","06-06|Awal Muharam|*","06-07|Agong's birthday|*","06-20|Sultan of Kedah's birthday|KDH","07-07|George Town Heritage Day|PNG","07-10|Penang governor's birthday|PNG","07-11|Sultan Iskandar Hol Day|JHR","07-22|Sarawak Day|SWK","07-30|Sultan of Pahang's birthday|PHG","08-15|Maulidur Rasul|*","08-24|Melaka governor's birthday|MLK","08-31|National Day|*","09-16|Malaysia Day|*","09-29|Sultan of Kelantan's birthday|KTN","09-30|Sultan of Kelantan's birthday|KTN","10-09|Sarawak governor's birthday|SWK","10-28|Deepavali|-SWK|f~","11-05|Sultan of Perak's birthday|PRK","12-11|Sultan of Selangor's birthday|SGR","12-24|Christmas Eve|SBH|f","12-25|Christmas Day|*","12-26|Israk and Mikraj|KDH NGS PLS TRG|f"]};
+const SCHOOL={2027:{A:[["02-06","02-11","Chinese New Year school break"],["03-05","03-14","Term 1 school break"],["05-16","05-20","Hari Raya Haji school break"],["05-21","06-05","Mid-year school break"],["08-27","09-04","Term 2 school break"],["10-27","10-28","Deepavali school break"],["12-03","12-31","Year-end school break"]],
+B:[["02-05","02-12","Chinese New Year school break"],["03-06","03-14","Term 1 school break"],["05-17","05-21","Hari Raya Haji and Wesak school break"],["05-22","06-06","Mid-year school break"],["08-28","09-05","Term 2 school break"],["10-27","10-29","Deepavali school break"],["12-04","12-31","Year-end school break"]]}};
+const EAST=["KDH","KTN","TRG"];
+/* your state: the one you picked, else the one from your prayer zone, else none (national holidays only) */
+function holState(){const s=pref("hol").state;if(HST[s])return s;if(s==="-")return "";const z=pref("prayer").zone;return z==="WLY01"?"KUL":z==="WLY02"?"LBN":z&&HST[z.slice(0,3)]?z.slice(0,3):"";}
+const nthSunday=(y,m,n)=>{const d=new Date(y,m,1);return ymd(new Date(y,m,1+(7-d.getDay())%7+(n-1)*7));};
+const holMemo={};
+/* one year: pub = days off (with replacement days worked out), spd = special days, sch = school breaks, all keyed by date */
+function holidays(y){
+  y=Number(y);const st=holState(),key=y+st;if(holMemo[key])return holMemo[key];
+  const rows=HOL[y]||["01-01|New Year's Day|"+NYD,"02-01|Federal Territory Day|KUL LBN PJY","05-01|Labour Day|*",nthMon(y).slice(5)+"|Agong's birthday|*","07-22|Sarawak Day|SWK","08-31|National Day|*","09-16|Malaysia Day|*","12-24|Christmas Eve|SBH|f","12-25|Christmas Day|*"];
+  const pub={},spd={},sch={},off=[],rest=EAST.includes(st)?5:0,add=(m,d,o)=>(m[d]=m[d]||[]).push(o);
+  rows.forEach(r=>{const [md,name,who,fl]=r.split("|"),d=y+"-"+md,o={name,maybe:/~/.test(fl||"")},mine=who==="*"||(who[0]==="-"?who.slice(1)!==st:who.split(" ").includes(st));if(mine)off.push(Object.assign({d},o));else if(/f/.test(fl||""))add(spd,d,o);});
+  const taken=new Set(off.map(o=>o.d)),seen=new Set();
+  off.forEach(o=>{add(pub,o.d,o);if(parse(o.d).getDay()===rest||seen.has(o.d)){let r=addDays(o.d,1);while(taken.has(r))r=addDays(r,1);taken.add(r);if(r.slice(0,4)===String(y))add(pub,r,{name:o.name,maybe:o.maybe,rep:true});}seen.add(o.d);});
+  [["05-16","Teachers' Day"],[nthSunday(y,4,2).slice(5),"Mother's Day"],[nthSunday(y,5,3).slice(5),"Father's Day"],["12-31","New Year's Eve"]].forEach(x=>add(spd,y+"-"+x[0],{name:x[1]}));
+  ((SCHOOL[y]||{})[EAST.includes(st)?"A":"B"]||[]).forEach(x=>{if(st==="SWK"&&x[0]==="10-27")x=["10-28","10-28",x[2]];for(let d=y+"-"+x[0];d<=y+"-"+x[1];d=addDays(d,1))sch[d]=x[2];});
+  return holMemo[key]={pub,spd,sch,known:!!HOL[y]};
+}
+const nthMon=y=>{const d=new Date(y,5,1);return ymd(new Date(y,5,1+(8-d.getDay())%7));};
+const holOn=d=>holidays(d.slice(0,4)).pub[d]||[],spdOn=d=>holidays(d.slice(0,4)).spd[d]||[],schOn=d=>holidays(d.slice(0,4)).sch[d]||"";
+const holName=o=>o.name+(o.rep?" (replacement)":"");
+const isOff=d=>{const w=parse(d).getDay(),e=EAST.includes(holState());return w===6||w===(e?5:0)||holOn(d).length>0;};
+function offRun(d){let a=d,b=d;while(isOff(addDays(a,-1)))a=addDays(a,-1);while(isOff(addDays(b,1)))b=addDays(b,1);return {a,b,n:daysBetween(a,b)+1};}
+/* holidays joined into runs, so Chinese New Year is one line and not three */
+function holList(y){
+  const out=[],p=holidays(y).pub;Object.keys(p).sort().forEach(d=>p[d].forEach(o=>{const l=out.find(x=>x.name===o.name&&addDays(x.end,1)===d);if(l){l.end=d;l.rep=l.rep||(o.rep?d:"");}else out.push({name:o.name,start:d,end:d,rep:o.rep?d:"",only:!!o.rep,maybe:o.maybe});}));return out;
+}
+function nextHols(n){const y=Number(TODAY.slice(0,4));return holList(y).concat(holList(y+1)).filter(h=>h.end>=TODAY&&!h.only).slice(0,n);}
+function holRow(h){
+  const r=offRun(h.start),n=daysBetween(TODAY,h.start),past=h.end<TODAY;
+  return '<button type="button" class="cu-r hol'+(past?" past":"")+'" data-act="x-holday" data-d="'+h.start+'"><i></i><span><b>'+esc(h.name)+(h.only?" (replacement)":"")+'</b><small>'+DOW[parse(h.start).getDay()]+" "+shortDate(h.start)+(h.end!==h.start?" to "+DOW[parse(h.end).getDay()]+" "+shortDate(h.end):"")+(r.n>2?" · "+r.n+" days off in a row":"")+(h.maybe?" · date may change":"")+'</small></span><em class="mono'+(n<=0&&!past?" now":"")+'">'+(past?"":n<=0?"Now":n+"d")+'</em></button>';
+}
+const holPick=id=>'<label class="hol-s"><span class="sr">Your state</span><select class="field" id="'+id+'" data-holst><option value="">'+(holState()?"National only":"Pick your state")+'</option>'+Object.entries(HST).map(([k,v])=>'<option value="'+k+'"'+(k===holState()?" selected":"")+'>'+v+'</option>').join("")+'</select></label>';
+/* a plan is done when you say so, or once its last day has passed */
+const planDone=p=>p.state==="done"||(p.state!=="open"&&p.end<TODAY);
+const TICK='<path d="M7 12.5l3.3 3.3L17 9"/>';
+const tickBtn=p=>'<button type="button" class="wo-c'+(p.done?" done":"")+'" data-act="x-pdone" data-c="'+p.coll+'" data-id="'+esc(p.id)+'" aria-pressed="'+!!p.done+'" aria-label="Mark '+esc(p.title)+' done" title="'+(p.done?"Mark as not done":"Mark as done")+'">'+ic(TICK,14)+'</button>';
 
 /* ---------- year planner ---------- */
 const yr={y:(()=>{const n=new Date();return n.getMonth()===11&&n.getDate()>=15?n.getFullYear()+1:n.getFullYear();})(),off:{},drag:null,dirty:false};
-try{yr.off=JSON.parse(lsGet("dashio.yr.off")||"{}")||{};}catch(e){}
+try{yr.off=JSON.parse(lsGet("dashio.yr.hide")||"{}")||{};}catch(e){}
 function spans(){
-  return listOf("plans").filter(p=>isDate(p.start)).map(p=>({coll:"plans",id:p.id,title:p.title||"Plan",start:p.start,end:isDate(p.end)&&p.end>=p.start?p.end:p.start,area:areaOf(p.area),kind:p.kind||"plan"}))
-    .concat(listOf("trips").filter(t=>isDate(t.start)).map(t=>({coll:"trips",id:t.id,title:t.title||"Trip",start:t.start,end:isDate(t.end)&&t.end>=t.start?t.end:t.start,area:"trip",kind:"trip"})));
+  return listOf("plans").filter(p=>isDate(p.start)).map(p=>({coll:"plans",id:p.id,title:p.title||"Plan",start:p.start,end:isDate(p.end)&&p.end>=p.start?p.end:p.start,area:areaOf(p.area),kind:p.kind||"plan",state:p.state||""}))
+    .concat(listOf("trips").filter(t=>isDate(t.start)).map(t=>({coll:"trips",id:t.id,title:t.title||"Trip",start:t.start,end:isDate(t.end)&&t.end>=t.start?t.end:t.start,area:"trip",kind:"trip",state:t.state||""}))).map(p=>Object.assign(p,{done:planDone(p)}));
 }
 const spanKey=p=>p.kind==="goal"?"goal":p.kind==="off"?"off":p.kind==="trip"?"trip":"a:"+p.area;
 function yearMarks(){
   const m={},put=(d,o)=>{if(d&&d.slice(0,4)===String(yr.y))m[d]=Object.assign(m[d]||{},o);};
   workouts().forEach(w=>{if(!isDate(w.date))return;const c=(m[w.date]||{}).wo;put(w.date,{wo:w.state==="done"||c==="done"?"done":"plan"});});
   events().forEach(e=>put(e.date,{ev:areaOf(e.area),t:((m[e.date]||{}).t||[]).concat(e.title)}));
-  tasks().forEach(t=>{if(!t.done&&isDate(t.due))put(t.due,{dl:1,t:((m[t.due]||{}).t||[]).concat("Due: "+t.title)});});
-  milestones().forEach(x=>{if(x.status!=="done"&&isDate(x.due))put(x.due,{dl:1,t:((m[x.due]||{}).t||[]).concat("Milestone: "+x.title)});});
+  tasks().forEach(t=>{if(isDate(t.due))put(t.due,{[t.done?"dd":"dl"]:1,t:((m[t.due]||{}).t||[]).concat((t.done?"Done: ":"Due: ")+t.title)});});
+  milestones().forEach(x=>{if(isDate(x.due)){const n=x.status==="done";put(x.due,{[n?"dd":"dl"]:1,t:((m[x.due]||{}).t||[]).concat((n?"Milestone done: ":"Milestone: ")+x.title)});}});
   return m;
 }
 function barHtml(p,mo,dim,lane,cls){
   const ms=yr.y+"-"+pad(mo+1)+"-01",me=yr.y+"-"+pad(mo+1)+"-"+pad(dim),s=p.start<ms?1:Number(p.start.slice(8)),e=p.end>me?dim:Number(p.end.slice(8)),l=p.start<ms,r=p.end>me;
-  return '<button type="button" class="yb a-'+p.area+" k-"+p.kind+(l?" cl":"")+(r?" cr":"")+(cls||"")+'" data-act="x-span" data-c="'+p.coll+'" data-id="'+esc(p.id)+'" style="left:'+((s-1)/31*100).toFixed(3)+'%;width:'+((e-s+1)/31*100).toFixed(3)+'%;--l:'+lane+'" title="'+esc(p.title+" · "+shortDate(p.start)+(p.end!==p.start?" to "+shortDate(p.end):""))+'">'+(l?"":'<i class="yh" data-h="s"></i>')+'<span>'+esc(p.title)+'</span>'+(r?"":'<i class="yh" data-h="e"></i>')+'</button>';
+  return '<button type="button" class="yb a-'+p.area+" k-"+p.kind+(l?" cl":"")+(r?" cr":"")+(p.done?" dn":"")+(cls||"")+'" data-act="x-span" data-c="'+p.coll+'" data-id="'+esc(p.id)+'" style="left:'+((s-1)/31*100).toFixed(3)+'%;width:'+((e-s+1)/31*100).toFixed(3)+'%;--l:'+lane+'" title="'+esc(p.title+" · "+shortDate(p.start)+(p.end!==p.start?" to "+shortDate(p.end):"")+(p.done?" · Done":""))+'">'+(l?"":'<i class="yh" data-h="s"></i>')+'<span>'+esc(p.title)+'</span>'+(r?"":'<i class="yh" data-h="e"></i>')+'</button>';
 }
 function yearGrid(){
-  const all=spans().filter(p=>p.start<=yr.y+"-12-31"&&p.end>=yr.y+"-01-01"&&!yr.off[spanKey(p)]).sort((a,b)=>a.start.localeCompare(b.start)||b.end.localeCompare(a.end)),mk=yearMarks();
+  const all=spans().filter(p=>p.start<=yr.y+"-12-31"&&p.end>=yr.y+"-01-01"&&!yr.off[spanKey(p)]).sort((a,b)=>a.start.localeCompare(b.start)||b.end.localeCompare(a.end)),mk=yearMarks(),H=holidays(yr.y),vw=(document.getElementById("viewYear")||{}).clientWidth||0,cw=(Math.max(MQ.matches?1180:1040,vw-62)-44)/31;
+  const hl=(yr.off.hol?[]:holList(yr.y).map(x=>Object.assign({k:"ho"},x))).concat(yr.off.spd?[]:Object.keys(H.spd).sort().flatMap(d=>H.spd[d].filter(o=>!(H.spd[addDays(d,-1)]||[]).some(q=>q.name===o.name)).map(o=>({k:"sp",name:o.name,start:d,end:(H.spd[addDays(d,1)]||[]).some(q=>q.name===o.name)?addDays(d,1):d})))).sort((a,b)=>a.start.localeCompare(b.start));
   let h='<div class="yr-row yr-hd"><span class="yl"></span><div class="yd">'+Array.from({length:31},(_,i)=>'<span>'+(i+1)+'</span>').join("")+'</div></div>';
   for(let mo=0;mo<12;mo++){
     const dim=new Date(yr.y,mo+1,0).getDate(),ms=yr.y+"-"+pad(mo+1)+"-01",me=yr.y+"-"+pad(mo+1)+"-"+pad(dim),lanes=[];
-    const bars=all.filter(p=>p.start<=me&&p.end>=ms).map(p=>{const s=p.start<ms?ms:p.start,e=p.end>me?me:p.end;let l=lanes.findIndex(x=>x<s);if(l<0){l=lanes.length;lanes.push(e);}else lanes[l]=e;return barHtml(p,mo,dim,l);}).join("");
+    const labs=hl.filter(x=>x.start.slice(0,7)===ms.slice(0,7)).map(x=>{
+      const s=Number(x.start.slice(8)),need=Math.max(daysBetween(x.start,x.end)+1,Math.ceil((x.name.length*5.9+14)/cw)),rt=s+need-1>dim,a=rt?Math.max(1,Number((x.end>me?me:x.end).slice(8))-need+1):s,e=rt?dim:s+need-1;
+      const A=ms.slice(0,8)+pad(a),E=ms.slice(0,8)+pad(e);let l=lanes.findIndex(r=>r<A);if(l<0){l=lanes.length;lanes.push(E);}else lanes[l]=E;
+      return '<span class="yho '+x.k+(rt?" yhr":"")+'" style="left:'+((a-1)/31*100).toFixed(3)+'%;width:'+((e-a+1)/31*100).toFixed(3)+'%;--l:'+l+'">'+esc(x.name)+'</span>';}).join("");
+    const bars=labs+all.filter(p=>p.start<=me&&p.end>=ms).map(p=>{const s=p.start<ms?ms:p.start,e=p.end>me?me:p.end;let l=lanes.findIndex(x=>x<s);if(l<0){l=lanes.length;lanes.push(e);}else lanes[l]=e;return barHtml(p,mo,dim,l);}).join("");
     let c="";const off=new Date(yr.y,mo,1).getDay();
     for(let i=1;i<=31;i++){
       if(i>dim){c+='<div class="yc no"></div>';continue;}
-      const d=yr.y+"-"+pad(mo+1)+"-"+pad(i),w=(off+i-1)%7,m=mk[d];
-      c+='<div class="yc'+(w===0||w===6?" we":"")+(d===TODAY?" td":"")+'" data-d="'+d+'"'+(m&&m.t?' title="'+esc(m.t.slice(0,6).join("\n"))+'"':"")+'><span>'+i+'</span>'+(m?(m.wo&&!yr.off.wo?'<i class="yw '+m.wo+'"></i>':"")+(m.ev&&!yr.off.ev?'<i class="ye a-'+m.ev+'"></i>':"")+(m.dl&&!yr.off.ev?'<i class="ye dl"></i>':""):"")+'</div>';
+      const d=yr.y+"-"+pad(mo+1)+"-"+pad(i),w=(off+i-1)%7,m=mk[d],ho=yr.off.hol?[]:H.pub[d]||[],sp=yr.off.spd?[]:H.spd[d]||[],sc=yr.off.sch?"":H.sch[d]||"",tt=ho.map(o=>holName(o)+": public holiday"+(o.maybe?" (date may change)":"")).concat(sp.map(o=>o.name),sc?[sc]:[],m&&m.t?m.t.slice(0,6):[]);
+      c+='<div class="yc'+(w===0||w===6?" we":"")+(ho.length?" ho":"")+(sc?" sc":"")+(d===TODAY?" td":"")+'" data-d="'+d+'"'+(tt.length?' title="'+esc(tt.join("\n"))+'"':"")+'><span>'+i+'</span>'+(m?(m.wo&&!yr.off.wo?'<i class="yw '+m.wo+'"></i>':"")+(m.ev&&!yr.off.ev?'<i class="ye a-'+m.ev+'"></i>':"")+((m.dl||m.dd)&&!yr.off.ev?'<i class="ye dl'+(m.dl?"":" dd")+'"></i>':""):"")+'</div>';
     }
     h+='<div class="yr-row" style="--n:'+Math.max(1,lanes.length)+';--i:'+mo+'"><span class="yl'+(TODAY.slice(0,7)===ms.slice(0,7)?" on":"")+'">'+MON[mo]+'</span><div class="yd">'+c+'<div class="ybs">'+bars+'</div></div></div>';
   }
@@ -5572,17 +5698,18 @@ function yearLegend(){
   const y0=yr.y+"-01-01",y1=yr.y+"-12-31",all=spans().filter(p=>p.start<=y1&&p.end>=y0),n={};all.forEach(p=>{const k=spanKey(p);n[k]=(n[k]||0)+1;});
   const ws=workouts().filter(w=>String(w.date).slice(0,4)===String(yr.y)),wd=ws.filter(w=>w.state==="done").length;
   const areas=visibleAreas().filter(a=>n["a:"+a]||["work","personal"].includes(a)||/^k-/.test(a));
-  const it=(k,cls,l,c)=>'<button type="button" class="lg'+(yr.off[k]?" off":"")+'" data-act="x-yoff" data-k="'+k+'" aria-pressed="'+!yr.off[k]+'"><i class="'+cls+'"></i>'+esc(l)+(c?' <em>'+c+'</em>':"")+'</button>';
-  return it("goal","swk k-goal","Goal work",n.goal)+areas.map(a=>it("a:"+a,"swk a-"+a,areaName(a),n["a:"+a])).join("")+it("off","swk k-off","Leave or day off",n.off)+it("trip","swk a-trip","Trips",n.trip)+it("wo","yw done","Workout done",wd)+(ws.length-wd?'<span class="lg nt"><i class="yw plan"></i>Planned <em>'+(ws.length-wd)+'</em></span>':"")+it("ev","ye a-personal","Events and deadlines");
+  const it=(k,cls,l,c)=>'<button type="button" class="lg'+(yr.off[k]?" off":"")+'" data-act="x-yoff" data-k="'+k+'" aria-pressed="'+!yr.off[k]+'" title="'+(yr.off[k]?"Hidden. Press to show":"Press to hide")+'"><i class="'+cls+'"></i>'+esc(l)+(yr.off[k]?ic('<path d="M4 4l16 16M9.5 5.6A9.700 9.700 0 0112 5.300c5 0 8.300 4.200 9.300 6.700a13 13 0 01-2.700 3.800M6.300 7.400A13.500 13.500 0 002.700 12c1 2.500 4.300 6.700 9.300 6.700 1.700 0 3.200-.5 4.500-1.200"/>',14):c?' <em>'+c+'</em>':"")+'</button>';
+  return it("goal","swk k-goal","Goal work",n.goal)+areas.map(a=>it("a:"+a,"swk a-"+a,areaName(a),n["a:"+a])).join("")+it("off","swk k-off","Leave or day off",n.off)+it("trip","swk a-trip","Trips",n.trip)+it("wo","yw done","Workout done",wd)+(ws.length-wd?'<span class="lg nt"><i class="yw plan"></i>Planned <em>'+(ws.length-wd)+'</em></span>':"")+it("ev","ye a-personal","Events and deadlines")+it("hol","swk k-hol","Public holidays")+it("spd","ye spd","Special days")+(SCHOOL[yr.y]?it("sch","swk k-sch","School holidays"):"")+(Object.values(yr.off).some(Boolean)?'<button type="button" class="lg all" data-act="x-yoff" data-k="*">Show all</button>':"");
 }
 function renderYear(){
-  const el=document.getElementById("viewYear");if(!el)return;if(yr.drag){yr.dirty=true;return;}
-  const old=el.querySelector(".yr-s"),sl=old?old.scrollLeft:null,up=spans().filter(p=>p.end>=TODAY).sort((a,b)=>a.start.localeCompare(b.start)).slice(0,8);
+  const el=document.getElementById("viewYear");if(!el)return;if(yr.drag){yr.dirty=true;return;}const H=holidays(yr.y);
+  const old=el.querySelector(".yr-s"),sl=old?old.scrollLeft:null,up=spans().filter(p=>p.end>=TODAY).sort((a,b)=>a.start.localeCompare(b.start)).slice(0,8),hs=holList(yr.y);
   el.innerHTML='<section class="mission" id="mission"></section>'+
     '<section class="card yr"><div class="card-head"><div><h1 class="yr-t">'+yr.y+' at a glance</h1><p class="muted yr-hint"><span class="fine">Drag across days to make a plan. Drag a plan to move it, drag its edge to resize it, click it to edit.</span><span class="coarse">Press and hold a day, then drag to make a plan. Hold a plan to move it, tap it to edit.</span></p></div>'+
     '<div class="rowb"><button class="icon-btn" type="button" data-act="x-yr" data-n="-1" aria-label="Previous year">‹</button><b class="mono">'+yr.y+'</b><button class="icon-btn" type="button" data-act="x-yr" data-n="1" aria-label="Next year">›</button><button class="btn small" type="button" data-act="x-cats">Categories</button><button class="btn small primary" type="button" data-act="x-newplan">+ Plan</button></div></div>'+
     '<div class="lgs">'+yearLegend()+'</div><div class="yr-s" data-noswipe><div class="yr-g" id="yrGrid">'+yearGrid()+'</div></div></section>'+
-    '<section class="card"><div class="card-head"><h2>Next plans</h2></div>'+(up.length?'<div class="np-g">'+up.map(p=>'<button type="button" class="cu-r a-'+p.area+' k-'+p.kind+'" data-act="x-span" data-c="'+p.coll+'" data-id="'+esc(p.id)+'"><i></i><span><b>'+esc(p.title)+'</b><small>'+shortDate(p.start)+(p.end!==p.start?" to "+shortDate(p.end)+" · "+pl(daysBetween(p.start,p.end)+1,"day"):"")+'</small></span><em class="mono'+(p.start<=TODAY?" now":"")+'">'+(p.start<=TODAY?"Now":daysBetween(TODAY,p.start)+"d")+'</em></button>').join("")+'</div>':'<p class="empty">Nothing planned yet. Try dragging across a few days above.</p>')+'</section>';
+    '<section class="card"><div class="card-head"><h2>Next plans</h2>'+(up.length?'<span class="muted cap">Tick a plan when it is done. It stays on the calendar, crossed out.</span>':"")+'</div>'+(up.length?'<div class="np-g">'+up.map(p=>'<div class="np-r'+(p.done?" dn":"")+'">'+tickBtn(p)+'<button type="button" class="cu-r a-'+p.area+' k-'+p.kind+'" data-act="x-span" data-c="'+p.coll+'" data-id="'+esc(p.id)+'"><i></i><span><b>'+esc(p.title)+'</b><small>'+shortDate(p.start)+(p.end!==p.start?" to "+shortDate(p.end)+" · "+pl(daysBetween(p.start,p.end)+1,"day"):"")+'</small></span><em class="mono'+(p.start<=TODAY&&!p.done?" now":"")+'">'+(p.done?"Done":p.start<=TODAY?"Now":daysBetween(TODAY,p.start)+"d")+'</em></button></div>').join("")+'</div>':'<p class="empty">Nothing planned yet. Try dragging across a few days above.</p>')+'</section>'+
+    '<section class="card"><div class="card-head"><div><h2>Public holidays '+yr.y+'</h2><p class="muted cap">'+(holState()?"For "+HST[holState()]+", with replacement days.":"National holidays only. Pick your state to add its own.")+(H.known?"":" Dates for Hari Raya, Chinese New Year, Deepavali and state days are added once "+yr.y+" is announced.")+'</p></div>'+holPick("holStY")+'</div><div class="np-g">'+hs.map(holRow).join("")+'</div></section>';
   drawMission("mission",mainGoal());
   const s=el.querySelector(".yr-s");if(sl!=null)s.scrollLeft=sl;else if(s.scrollWidth>s.clientWidth&&TODAY.slice(0,4)===String(yr.y)){const c=s.querySelector(".yc.td");if(c)s.scrollLeft=Math.max(0,c.offsetLeft-s.clientWidth/2);}
 }
@@ -5889,12 +6016,12 @@ function setStage(id,v){const t=S.tasks[id];if(!t||noEdit())return;const n=Objec
 
 /* ---------- forms for everything above ---------- */
 Object.assign(FORMS,{
-  plan:{label:"Plan",coll:"plans",fields:[["title","Title","text",true],["kind","Type","select",false,{plan:"Plan",goal:"Goal work",off:"Leave or day off"}],["area","Category","select",false,AREA_OPTS],["start","From","date",true],["end","To","date",true],["notes","Notes","textarea"]]},
+  plan:{label:"Plan",coll:"plans",fields:[["title","Title","text",true],["kind","Type","select",false,{plan:"Plan",goal:"Goal work",off:"Leave or day off"}],["area","Category","select",false,AREA_OPTS],["start","From","date",true],["end","To","date",true],["state","Status","select",false,{"":"Planned, done once the dates pass",done:"Done",open:"Not finished"}],["notes","Notes","textarea"]]},
   tx:{label:"Money entry",coll:"tx",fields:[["dir","Type","select",false,{out:"Money out",in:"Money in",move:"Between my accounts"}],["amount","Amount (RM)","number",true],["merchant","Shop, person or source","text"],["cat","Category","select",false,()=>[["","Choose for me"]].concat(mcats(),INCATS)],["trip","Trip","select",false,()=>[["","None"]].concat(trips().map(t=>[t.id,esc(t.title)]))],["date","Date","date",true],["time","Time","time"],["acct","Bank or wallet (optional)","text"],["note","Note (optional)","text"]]},
   goal:{label:"Goal",coll:"goals",fields:[["title","What do you want to reach?","text",true],["kind","Measured in","select",false,{money:"Money (RM)",count:"A number",steps:"Steps to tick off"}],["mission","Main goal of the year","select",false,{no:"No",yes:"Yes"}],["target","Target","number"],["startValue","Already have","number"],["unit","Unit, e.g. books or km (optional)","text"],["start","Start","date"],["deadline","Finish by","date"],["auto","How it moves","select",false,{"":"I add progress",saved:"Money in minus out (from Money)"}],["area","Category","select",false,AREA_OPTS],["notes","Why it matters (optional)","textarea"]]},
   gadd:{label:"Progress",coll:"goals",fields:[["amount","Amount (use a minus sign to subtract)","number",true],["date","Date","date",true],["note","Note (optional)","text"]]},
   workout:{label:"Workout",coll:"workouts",fields:[["type","Type","select",false,WTYPES],["state","Status","select",false,{done:"Done",planned:"Planned"}],["title","Name (optional), e.g. Leg day","text"],["date","Date","date",true],["time","Time","time"],["mins","Minutes","number"],["dist","Distance in km (optional)","number"],["notes","Notes","textarea"]]},
-  trip:{label:"Trip",coll:"trips",fields:[["title","Trip name","text",true],["place","Where","text"],["start","From","date",true],["end","To","date",true],["budget","Budget (RM)","number"],["notes","Notes","textarea"]]},
+  trip:{label:"Trip",coll:"trips",fields:[["title","Trip name","text",true],["place","Where","text"],["start","From","date",true],["end","To","date",true],["budget","Budget (RM)","number"],["state","Status","select",false,{"":"Planned, done once the dates pass",done:"Done",open:"Not finished"}],["notes","Notes","textarea"]]},
   hours:{label:"Work hours",coll:"worklog",fields:[["what","What did you work on?","text",true],["area","Category","select",false,AREA_OPTS],["date","Date","date",true],["hours","Hours, e.g. 1.5","number",true]]}
 });
 const FORM_KIND={plans:"plan",trips:"trip",workouts:"workout"};
@@ -5939,6 +6066,7 @@ document.addEventListener("change",e=>{
   if(t.matches('#f_area,#qArea')){const host=t.closest(".fl")||document.getElementById("quick"),o=host.querySelector(".nc");if(o)o.remove();
     if(t.value==="__new"){const c=nextCatColor();host.insertAdjacentHTML("beforeend",'<div class="nc"><input class="field nc-i" maxlength="30" data-c="'+c+'" placeholder="Category name" aria-label="New category name">'+catDots(c,"x-nc")+'</div>');host.querySelector(".nc-i").focus();}}
   else if(t.dataset.mcat)learnCat(t.dataset.mcat,t.value);
+  else if(t.dataset.holst!=null){if(noEdit()){render();return;}setPref("hol",{state:t.value||"-"});toast(t.value?"Showing holidays for "+HST[t.value]:"Showing national holidays only");}
   else if(t.id==="slZone")setPref("prayer",{zone:t.value});
 });
 /* small inline forms */
@@ -5971,8 +6099,9 @@ function supAct(a,b,e){
   if(a==="x-cmd"){runCmd(Number(b.dataset.n));return;}
   if(a==="x-close"){const d=b.closest("dialog");if(d)d.close();return;}
   if(a==="x-cats"){openCats();return;}
+  if(a==="x-holday"){ui.selDay=b.dataset.d;ui.calMonth=b.dataset.d.slice(0,7)+"-01";go("month");render();return;}
   if(a==="x-yr"){yr.y+=Number(b.dataset.n);renderYear();document.getElementById("yrGrid").classList.add(b.dataset.n>0?"nx":"pv-y");return;}
-  if(a==="x-yoff"){yr.off[b.dataset.k]=!yr.off[b.dataset.k];try{lsSet("dashio.yr.off",JSON.stringify(yr.off));}catch(x){}renderYear();return;}
+  if(a==="x-yoff"){if(b.dataset.k==="*")yr.off={};else yr.off[b.dataset.k]=!yr.off[b.dataset.k];try{lsSet("dashio.yr.hide",JSON.stringify(yr.off));}catch(x){}renderYear();return;}
   if(a==="x-span"){if(Date.now()-(yr.skip||0)<400)return;openForm(b.dataset.c==="trips"?"trip":"plan",id);return;}
   if(a==="x-mo"){moUi.m=addMonth(moUi.m,Number(b.dataset.n));moUi.cat="";moUi.all=false;renderMoney();return;}
   if(a==="x-mcat"){moUi.cat=moUi.cat===b.dataset.c?"":b.dataset.c;renderMoney();return;}
@@ -6000,6 +6129,7 @@ function supAct(a,b,e){
   else if(a==="x-wday")openForm("workout",null,{date:b.dataset.d,state:b.dataset.d>TODAY?"planned":"done",type:"Gym"});
   else if(a==="x-wplan")openForm("workout",null,{date:addDays(TODAY,1),state:"planned",type:"Gym"});
   else if(a==="x-wdone"){const w=S.workouts[id];if(w){const dn=w.state!=="done";save("workouts",id,Object.assign({},w,{state:dn?"done":"planned"}));toast(dn?"Workout done":"Back to planned");}}
+  else if(a==="x-pdone"){const c=b.dataset.c,o=S[c]&&S[c][id];if(o){const p=spans().find(q=>q.coll===c&&q.id===id),was=o.state||"";save(c,id,Object.assign({},o,{state:!p.done?"done":p.end<TODAY?"open":""}));toast(p.done?"Not done yet":"Done. It stays on your calendar",{label:"Undo",fn:()=>save(c,id,Object.assign({},S[c][id],{state:was}))},4000);}}
   else if(a==="x-wtgt")setPref("fitness",{target:Math.max(1,Math.min(14,(Number(pref("fitness").target)||4)+Number(b.dataset.n)))});
   else if(a==="x-stage")setStage(id,b.dataset.v);
   else if(a==="x-tstop"){const t=pref("timer");if(!t.at)return;const h=Math.round((Date.now()-t.at)/36e5*100)/100;remove("prefs","timer");if(h<.02){toast("Under a minute, so nothing was saved.");return;}save("worklog",newId(),{what:t.what||"",area:t.area||"work",date:ymd(new Date(t.at)),hours:h,createdAt:new Date().toISOString()});toast(hTxt(h)+" saved");}
