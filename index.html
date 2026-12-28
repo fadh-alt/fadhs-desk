@@ -4626,7 +4626,7 @@ async function pushOff(){
   try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe();}catch(e){}
 }
 let pushQT=0;
-function pushQueue(){if(!PS.on)return;clearTimeout(pushQT);pushQT=setTimeout(pushSchedule,4000);}
+function pushQueue(){hwQueue();if(!PS.on)return;clearTimeout(pushQT);pushQT=setTimeout(pushSchedule,4000);}
 function pushStartup(){
   if(!pushOk())return;
   if(NT.cfg.on&&ntPerm()==="granted"){if(PS.on)pushSchedule();else pushSubscribe();}
@@ -4975,7 +4975,7 @@ async function pwHash(email,pass){
   const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveBits"]);
   return b64url(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:new TextEncoder().encode("dash-io|"+email.trim().toLowerCase()),iterations:150000},k,256));
 }
-function accSignedOut(msg){stClear();ACC.tok="";ACC.user=null;ACC.cursor=0;ACC.merged=false;ACC.out={};outSave();accSave();ACC.err=msg||"";renderSyncBtn();renderAuthDlg();if(msg)toast(msg,null,5000);}
+function accSignedOut(msg){stClear();ACC.wg=false;HW.sent="";HW.list=[];lsSet("dashio.wg","");ACC.tok="";ACC.user=null;ACC.cursor=0;ACC.merged=false;ACC.out={};outSave();accSave();ACC.err=msg||"";renderSyncBtn();renderAuthDlg();if(msg)toast(msg,null,5000);}
 async function accSignedIn(j){
   ACC.tok=j.token;ACC.user=j.user;ACC.cursor=0;ACC.merged=false;ACC.err="";accSave();
   const d=document.getElementById("authDlg");if(d&&d.open)d.close();
@@ -5001,7 +5001,7 @@ async function syncNow(full){
     await syncPushOut();
     let more=true,n=0,changed=false;
     while(more&&n<10){
-      const j=await api("GET","/sync/pull?since="+ACC.cursor);more=j.more;n++;if(j.user)ACC.user=j.user;
+      const j=await api("GET","/sync/pull?since="+ACC.cursor);more=j.more;n++;if(j.user)ACC.user=j.user;if("wg" in j)ACC.wg=j.wg;
       (j.items||[]).forEach(it=>{
         if(!S[it.coll])return;const k=it.coll+"/"+it.id;if(ACC.out[k])return;
         const cur=S[it.coll][it.id];if(cur&&(cur._u||0)>it.u)return;
@@ -5009,7 +5009,7 @@ async function syncNow(full){
       });
       ACC.cursor=j.cursor;
     }
-    ACC.last=Date.now();ACC.err="";accSave();
+    ACC.last=Date.now();ACC.err="";accSave();hwQueue();
     if(changed){saveLocal();render();if(typeof calQueue==="function"){calQueue();pushQueue();}}
     syncFiles();
   }catch(e){if(e&&e.code!=="signed_out")ACC.err=navigator.onLine?"Couldn't sync just now. dash-io will keep trying.":"Offline. Changes sync when you're back online.";}
@@ -5455,7 +5455,7 @@ function openMe(btn){
   openMenu(btn,'<div class="me-h"><span class="me-av">'+esc(nm?nm.charAt(0).toUpperCase():"·")+'</span><span><b>'+esc(nm||"Your profile")+'</b><small>'+(accCan()?(s==="off"?"Not signed in on this device":s==="warn"?esc(ACC.err):"Synced "+(ACC.last?ago(new Date(ACC.last).toISOString()):"")):mode==="db"?"Saved to claude.ai":"Saved in this browser")+'</small></span></div>'+
     mi("palette",ic(IC.look),"Appearance","Colour, light or dark")+(accCan()?mi("acc-open",ic(IC.cloud),s==="off"?"Sign in and sync":"Account and sync"):"")+
     mi("x-cats",ic(IC.cat),"Categories","Make your own")+mi("pages",ic(IC.page),"Pages","Add a project, goal or files page")+
-    mi("cal-open",ic(IC.plan),"Google and Outlook calendars")+mi("settings",ic(IC.gear),"Settings","Name, semester, backup"),"right me");
+    mi("cal-open",ic(IC.plan),"Google and Outlook calendars")+(accCan()?mi("x-widget",ic(IC.phone||IC.page),"Home Screen widget","Your day on iPhone or iPad"):"")+mi("settings",ic(IC.gear),"Settings","Name, semester, backup"),"right me");
 }
 
 /* ---------- categories you make yourself ---------- */
@@ -6004,15 +6004,55 @@ function learnCat(id,c){
   if(k&&c&&t.src!=="manual"){const map=Object.assign({},pref("rules").map||{});map[t.dir+":"+k]=c;setPref("rules",{map});toast((t.merchant||"This shop")+" goes to "+mcatName(c)+" from now on");}
 }
 function openBudget(){
-  if(noEdit())return;cap.open=false;const p=pref("money"),b=p.budgets||{},el=document.getElementById("capBody");
+  if(noEdit())return;cap.open=false;HW.open=false;const p=pref("money"),b=p.budgets||{},el=document.getElementById("capBody");
   el.innerHTML='<div class="card-head"><h3>Monthly budget</h3><button class="icon-btn" type="button" data-act="x-close" aria-label="Close">'+ic(IC.x,16)+'</button></div><form data-sf="budget" class="bg-f"><div class="fl"><label for="bgAll">Total for the month (RM)</label><input class="field" id="bgAll" name="total" type="number" min="0" step="any" inputmode="decimal" value="'+(p.budget||"")+'" placeholder="e.g. 1200"></div><div class="lbl">By category (optional)</div><div class="bg-g">'+mcats().map(c=>'<label><span>'+esc(c[1])+'</span><input class="field" name="b_'+c[0]+'" type="number" min="0" step="any" inputmode="decimal" value="'+(b[c[0]]||"")+'"></label>').join("")+'</div><div class="fl"><label for="bgNew">Add a spending category</label><input class="field" id="bgNew" name="newcat" maxlength="30" placeholder="e.g. Car loan"></div><div class="dlg-foot"><button class="btn primary" type="submit" style="margin-left:auto">Save</button></div></form>';
   const d=document.getElementById("capDlg");try{if(!d.open)d.showModal();}catch(e){d.setAttribute("open","");}
 }
 
+/* ---------- Home Screen widget: keeps the next two weeks ready on your account for a paired widget ---------- */
+const HW={n:-1,list:[],busy:false,err:"",ok:false,sent:lsGet("dashio.wg")||""};
+const hwHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)+"."+s.length;};
+function hwDays(){
+  const cut=(s,n)=>{s=String(s||"").trim();return s.length>n?s.slice(0,n-1).trimEnd()+"…":s;},end=addDays(TODAY,13);
+  const days=Array.from({length:14},(_,k)=>{const d=addDays(TODAY,k),s=solat(d),its=dayItems(d).filter(i=>i.coll!=="tasks"&&i.coll!=="ext");
+    return {d,at:atMs(d,"00:00"),pr:SOLAT.map(([n])=>solatMs(d,s.t[n])),fri:parse(d).getDay()===5,hol:cut((holOn(d)[0]&&holName(holOn(d)[0]))||"",40),
+      it:its.slice(0,16).map(i=>{const o={t:cut(i.title,46),k:cut(i.kind==="Event"?areaName(i.area):i.label||i.kind,24)};if(i.time)o.s=atMs(d,i.time);if(i.time&&i.end&&i.end>i.time)o.e=atMs(d,i.end);if(i.extra)o.w=cut(i.extra,40);if(i.done&&!i.time)o.x=1;return o;})};});
+  const tk=tasks().filter(t=>isDate(t.due)&&t.due<=end&&(!t.done||t.due>=TODAY||String(t.doneAt||"").slice(0,10)>=TODAY)).sort((a,b)=>a.due.localeCompare(b.due)||String(a.createdAt||"").localeCompare(String(b.createdAt||""))).slice(0,60).map(t=>({id:t.id,t:cut(t.title,46),due:t.due,done:!!t.done}));
+  return {days,tasks:tk};
+}
+let hwT=0;
+function hwQueue(){if(!syncOn()||!ACC.wg)return;clearTimeout(hwT);hwT=setTimeout(hwSend,2500);}
+async function hwSend(){
+  if(!syncOn()||!ACC.wg||!navigator.onLine)return;
+  if(ACC.busy||Object.keys(ACC.out).length){hwQueue();return;}
+  const b=hwDays(),h=hwHash((ACC.user&&ACC.user.id||"")+JSON.stringify(b));if(h===HW.sent)return;
+  try{const j=await api("PUT","/widget/agenda",b);if(j.off)ACC.wg=false;else{HW.sent=h;lsSet("dashio.wg",h);}}catch(e){}
+}
+async function hwLoad(){try{const j=await api("GET","/widget/list");HW.list=j.widgets||[];ACC.wg=HW.list.length>0;}catch(e){HW.err="Couldn't check your widgets. Try again when you're online.";}renderWg();}
+function openWidget(){if(noEdit())return;cap.open=false;ST.ui=null;HW.open=true;HW.err="";HW.ok=false;const d=document.getElementById("capDlg");renderWg();try{if(!d.open)d.showModal();}catch(e){d.setAttribute("open","");}if(syncOn())hwLoad();}
+function renderWg(){
+  const el=document.getElementById("capBody");if(!el||!HW.open)return;const n=HW.list.length,typed=(document.getElementById("wgCode")||{}).value||"";
+  const head='<div class="card-head"><h3>Home Screen widget</h3><button class="icon-btn" type="button" data-act="x-close" aria-label="Close">'+ic(IC.x,16)+'</button></div>';
+  if(!syncOn()){el.innerHTML=head+'<p class="muted">The widget reads your day from your dash-io account. Sign in first, then come back here.</p><button class="btn primary" type="button" data-act="acc-open">Sign in</button>';return;}
+  el.innerHTML=head+(n?'<div class="cap-s ok"><i></i><span>'+pl(n,"widget")+" connected."+(HW.list.some(w=>w.last)?" Last updated "+ago(new Date(Math.max(...HW.list.map(w=>w.last))).toISOString())+".":"")+'</span></div>':"")+
+    (HW.ok?'<p>Connected. Tap <b>Check</b> on the widget and your day appears.</p>':'<p class="muted">Shows what\'s next, today\'s tasks and the next prayer on your iPhone or iPad, through the Claude app. It needs iOS 26.4 or later.</p>'+
+    '<ol class="stp"><li>Add the <b>dash-io day</b> widget from the Claude app.</li><li>Tap <b>Connect</b> on it. It shows a six-letter code.</li><li>Type the code here.</li></ol>'+
+    '<form data-sf="widget" class="bg-f"><div class="fl"><label for="wgCode">Code on the widget</label><input class="field mono" id="wgCode" name="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC 234" value="'+esc(typed)+'" required></div>'+(HW.err?'<p class="cap" role="alert">'+esc(HW.err)+'</p>':"")+'<button class="btn primary" type="submit"'+(HW.busy?" disabled":"")+'>'+(HW.busy?"Connecting…":"Connect")+'</button></form>')+
+    (n?'<div class="rowb"><button class="btn small ghost" type="button" data-act="x-wgoff">Disconnect '+(n>1?"all widgets":"the widget")+'</button></div>':"")+
+    '<p class="muted cap">The widget can read your next two weeks and tick tasks. It can\'t see your money, files or anything else.</p>';
+}
+async function hwPair(code){
+  if(HW.busy)return;HW.busy=true;HW.err="";renderWg();
+  try{await api("POST","/widget/pair",{code});HW.ok=true;ACC.wg=true;HW.sent="";await syncNow();await hwSend();}
+  catch(e){HW.err={bad_code:"That code doesn't match. Check it against the widget. After an hour, tap Connect there for a new one.",locked:"Too many tries. Wait 15 minutes, then try again.",too_many:"Six widgets are already connected. Disconnect them first."}[e&&e.code]||"Couldn't connect. Check your connection and try again.";}
+  HW.busy=false;if(HW.ok)hwLoad();else renderWg();
+}
+async function hwOff(){try{await api("DELETE","/widget/all");ACC.wg=false;HW.list=[];HW.ok=false;HW.sent="";lsSet("dashio.wg","");toast("Widget disconnected");}catch(e){toast("Couldn't disconnect. Try again when you're online.");}renderWg();}
+
 /* auto-capture: a private link the phone posts bank notifications to */
 const cap={st:null,tab:null,at:0,busy:false,test:""};
 async function capLoad(){if(!syncOn()||!pref("capture").key||Date.now()-cap.at<30000)return;cap.at=Date.now();try{cap.st=await api("GET","/ingest");if(view==="money")renderSup();if(document.getElementById("capDlg").open&&cap.open)renderCap();}catch(e){}}
-function openCap(v){cap.open=true;cap.tab=v||cap.tab||(IS_IOS||!/android/i.test(navigator.userAgent)?"iphone":"android");cap.test="";renderCap();const d=document.getElementById("capDlg");try{if(!d.open)d.showModal();}catch(e){d.setAttribute("open","");}cap.at=0;capLoad();}
+function openCap(v){cap.open=true;HW.open=false;cap.tab=v||cap.tab||(IS_IOS||!/android/i.test(navigator.userAgent)?"iphone":"android");cap.test="";renderCap();const d=document.getElementById("capDlg");try{if(!d.open)d.showModal();}catch(e){d.setAttribute("open","");}cap.at=0;capLoad();}
 const capUrl=()=>API()+"/in/"+pref("capture").key;
 function renderCap(){
   const el=document.getElementById("capBody");if(!el)return;const key=pref("capture").key,t=cap.tab;
@@ -6112,7 +6152,7 @@ function rcClean(j){
 }
 const rcEmpty=()=>({shop:"",date:TODAY,total:0,cat:"",claims:[],items:[],why:""});
 function rcPick(files){if(noEdit()||!files.length)return;RC.q=files.slice(0,10);RC.n=0;RC.of=RC.q.length;rcNext();}
-function rcOpen(){cap.open=false;ST.ui=null;renderRc();const d=document.getElementById("capDlg");try{if(!d.open)d.showModal();}catch(e){d.setAttribute("open","");}}
+function rcOpen(){cap.open=false;HW.open=false;ST.ui=null;renderRc();const d=document.getElementById("capDlg");try{if(!d.open)d.showModal();}catch(e){d.setAttribute("open","");}}
 function rcDrop(){const c=RC.cur;if(c){if(c.ctl)c.ctl.off=true;if(c.url)URL.revokeObjectURL(c.url);}RC.cur=null;}
 async function rcNext(){
   rcDrop();const file=RC.q.shift();if(!file){const d=document.getElementById("capDlg");if(d.open)d.close();return;}
@@ -6475,7 +6515,7 @@ async function stImport(){
   const ok=await saveMany("workouts",rows,n=>{ST.ui.n=n;renderSt();});
   ST.ui=null;document.getElementById("capDlg").close();if(ok)toast(acts(rows.length)+" imported",{label:"Undo",fn:()=>saveMany("workouts",old)},8000);
 }
-function openStrava(){if(noEdit())return;cap.open=false;ST.ui={step:""};renderSt();const d=document.getElementById("capDlg");try{if(!d.open)d.showModal();}catch(e){d.setAttribute("open","");}stLoad(!ST.ready);}
+function openStrava(){if(noEdit())return;cap.open=false;HW.open=false;ST.ui={step:""};renderSt();const d=document.getElementById("capDlg");try{if(!d.open)d.showModal();}catch(e){d.setAttribute("open","");}stLoad(!ST.ready);}
 function renderSt(){
   const el=document.getElementById("capBody"),u=ST.ui;if(!el||!u)return;
   let h='<div class="card-head"><h3>Strava</h3><button class="icon-btn" type="button" data-act="x-close" aria-label="Close">'+ic(IC.x,16)+'</button></div>';
@@ -6918,6 +6958,7 @@ document.addEventListener("submit",e=>{
   else if(k==="timer"){setPref("timer",{at:Date.now(),what:g("w"),area:visibleAreas().includes(ui.wkA)?ui.wkA:"work"});}
   else if(k==="paste"){if(addPasted(g("text"))){const d=document.getElementById("capDlg");if(d.open)d.close();}}
   else if(k==="receipt")rcSave();
+  else if(k==="widget")hwPair(g("code"));
   else if(k==="cat-new"){makeCat(g("name"),catUi.color);catUi.color=nextCatColor();renderCats();}
   else if(k==="cat-edit"){save("cats",id,Object.assign({},S.cats[id],{name:g("name").slice(0,30),color:catUi.color}));catUi.edit=null;catUi.color=nextCatColor();renderCats();}
   else if(k==="budget"){const b={},fd=new FormData(f);for(const [n,v] of fd)if(n.startsWith("b_")&&Number(v)>0)b[n.slice(2)]=Number(v);const c=(pref("money").cats||[]).slice();if(g("newcat"))c.push({id:"m-"+newId(),name:g("newcat").slice(0,30)});setPref("money",{budget:Number(g("total"))||0,budgets:b,cats:c});document.getElementById("capDlg").close();toast("Budget saved");}
@@ -6978,6 +7019,8 @@ function supAct(a,b,e){
   else if(a==="x-pray"){const l=Object.assign({},pref("praylog")),d=b.dataset.d,k=b.dataset.k,c=l[d]||[];l[d]=c.includes(k)?c.filter(x=>x!==k):c.concat([k]);Object.keys(l).forEach(x=>{if(isDate(x)&&x<addDays(TODAY,-60))delete l[x];});save("prefs","praylog",l);}
   else if(a==="x-prayrem"){const on=prayRemOn()&&NT.cfg.on&&ntPerm()==="granted";setPref("prayer",{remind:!on,zone:zoneOf().code});if(!on&&!(NT.cfg.on&&ntPerm()==="granted"))ntEnable().then(()=>renderSup());else toast(on?"Prayer reminders are off":"Prayer reminders are on");}
   else if(a==="x-budget")openBudget();
+  else if(a==="x-widget")openWidget();
+  else if(a==="x-wgoff"){if(arm(b,"Press again to disconnect"))hwOff();}
   else if(a==="x-txdup"){const t=S.tx[id];if(!t)return;if(b.dataset.v==="drop"){remove("tx",id);toast("Removed",{label:"Undo",fn:()=>save("tx",id,t)},4000);}else save("tx",id,Object.assign({},t,{dup:false,ok:!!catOf(t)}));}
   else if(a==="x-capnew"){if(pref("capture").key&&!arm(b,"Press again: the old link stops"))return;capAct("new");}
   else if(a==="x-capoff"){if(arm(b,"Press again to turn off"))capAct("off");}
