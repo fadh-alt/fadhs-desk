@@ -36,7 +36,7 @@
   <ul>
     <li><strong>Your email address and name.</strong> If you sign in with Google, we receive your name, email address and a Google account ID. We do not receive your Google password or access to your other Google data.</li>
     <li><strong>A scrambled form of your password</strong> if you use email sign-in. Your actual password never leaves your device.</li>
-    <li><strong>What you put in dash-io:</strong> tasks, events, plans, goals, timetable, money entries, workouts and body weight, trips, work hours, prayer log, pages, notes, references and the files you upload.</li>
+    <li><strong>What you put in dash-io:</strong> tasks, events, plans, goals, timetable, money entries, receipts, workouts and body weight, trips, work hours, prayer log, pages, notes, references and the files you upload.</li>
   </ul>
   <p>This is stored on Cloudflare's servers in a database that only your signed-in devices can read. It is used only to run dash-io for you.</p>
 
@@ -44,6 +44,11 @@
 
   <p>This is off until you turn it on. You then get a private link, and your phone sends the bank or e-wallet notifications you choose to it. dash-io reads the amount, the shop or person and the bank, and saves that entry with the text of the message to your account. Messages with one-time codes, and messages without a payment, are not saved. The link can only add entries. You can replace it or turn it off at any time, and the old link stops working right away.</p>
 
+  <h2>Receipts</h2>
+  <p>When you scan a receipt while signed in, the photo or its text is sent through dash-io to Cloudflare's AI service, which reads the shop, date, items and total and suggests a category. dash-io doesn't keep a copy from that step. When you press Save, the photo or PDF and the details are saved in your account like your other files. Deleting the receipt deletes its photo. You can also fill in a receipt yourself without the AI.</p>
+  <h2>Strava</h2>
+  <p><strong>Importing a file:</strong> your Strava export is read on your device. The type, name, time, length, distance, heart rate and climb of the activities you import are saved as workouts. Your routes and the rest of the file are not kept or sent anywhere.</p>
+  <p><strong>Connecting Strava:</strong> if you choose to connect, dash-io stores your first name and an encrypted access key on its server so it can ask Strava for your activities when you open the app. The activities are shown only to you, stay in your browser for up to 7 days, and are not saved to your account. They are never given to an AI. Disconnecting deletes the key right away, and so does deleting your account.</p>
   <h2>Prayer times</h2>
 
   <p>Times come from the public service waktusolat.app, which receives only the code of your zone. If you press Use my location, your position is used on your device to find the nearest zone and is not sent or saved.</p>

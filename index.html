@@ -1905,6 +1905,42 @@ b.mono,.stp b{font-family:var(--f-body)!important;font-variant-numeric:tabular-n
 .dl-in .modes-seg{grid-template-columns:1fr 1fr}
 .zl{border:0;background:none;color:var(--ink2);font:400 13px/1.4 var(--f-body);padding:10px 8px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .zl{padding-left:12px!important}
+.vz-s{transition:opacity .15s}
+.view.enter .vz-s{animation:vzUp .6s calc(var(--i)*.03s) var(--ease) both;transform-box:fill-box;transform-origin:bottom}
+.vz-d{fill:var(--solid);stroke:var(--k1);stroke-width:2}
+.vz-k.sq{flex-wrap:wrap;gap:6px 18px;color:var(--muted)}
+.vz-k.sq i{width:10px;height:10px;border-radius:3px}
+.vz-k.sq b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.vz-n{margin:8px 0 0}
+.ct-f{margin:0 0 12px}
+#viewFitness .card-head{flex-wrap:wrap}
+#viewFitness .segt{max-width:100%;overflow-x:auto;scrollbar-width:none}
+#viewFitness .segt button{white-space:nowrap}
+.st-l{flex:none;font-size:12.5px;font-weight:500;color:var(--ink2);text-underline-offset:3px}
+.st-btn{min-height:48px;border:0;border-radius:6px;background:#fc5200;color:#fff;font:600 16px/1.2 var(--f-body);cursor:pointer;padding:0 20px}
+.st-btn:disabled{opacity:.6}
+#capDlg .modes-seg.tri{grid-template-columns:repeat(3,1fr)}
+.rc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 32px;margin-bottom:0;transition:border-color .2s}
+.rc.over{border-color:var(--accent)}
+.rc-l,.rc-r{min-width:0;display:flex;flex-direction:column;gap:12px}
+.rc-l .card-head,.rc-r .card-head{margin:0}
+.rc-r{border-left:1px solid var(--line);padding-left:32px}
+.rc-f b{font-weight:500}
+.rc .wc-r.sub{margin-left:8px;font-size:13px}
+.rc .wc-r .wide{grid-column:1/-1}
+.rc-n{margin:auto 0 0}
+.rc .btn svg{margin-right:2px}
+.rc-pic{display:block;height:150px;border-radius:12px;overflow:hidden;background:var(--sunk);border:1px solid var(--line)}
+.rc-pic img{width:100%;height:100%;object-fit:contain;display:block}
+.rc-v{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);font-size:13.5px;color:var(--ink2)}
+.rc-v b{font-weight:500;font-size:15px;color:var(--ink)}
+.rc-v b svg{color:var(--ok);vertical-align:-3px;margin-right:6px}
+.rc-c{display:grid;grid-template-columns:minmax(0,1fr) 96px auto;gap:8px;align-items:center;margin-bottom:6px}
+.rc-add{align-self:flex-start}
+@media (max-width:900px){.rc{grid-template-columns:minmax(0,1fr)}.rc-r{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}}
+#vzCar{--k1:var(--k2)}
+.st-drop{border:1.5px dashed color-mix(in srgb,var(--ink) 28%,transparent);border-radius:12px;padding:18px 14px}
+.pdfv{background:rgba(10,17,31,.95)}
 #daySolat .zl{margin-left:8px;padding-left:2px!important}
 @media (max-width:640px){.top-r .sync-btn{display:none!important}.quick .btn[type="submit"]{grid-column:1/-1;justify-content:center;text-align:center}}
 
@@ -2057,6 +2093,9 @@ b.mono,.stp b{font-family:var(--f-body)!important;font-variant-numeric:tabular-n
 <div class="pdfv" id="pdfv" hidden role="dialog" aria-label="PDF viewer"></div>
 <input type="file" id="importIn" accept="application/json,.json" hidden>
 <input type="file" id="docIn" multiple hidden>
+<input type="file" id="rcCam" accept="image/*" capture="environment" hidden>
+<input type="file" id="rcIn" accept="image/*,application/pdf,.pdf" multiple hidden>
+<input type="file" id="stIn" multiple hidden>
 <input type="file" id="planIn" accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,application/pdf" multiple hidden>
 <input type="file" id="refAttachIn" accept="application/pdf,.pdf" hidden>
 <dialog id="repDlg"><div style="padding:20px;display:flex;flex-direction:column;gap:14px" id="repBody"></div></dialog>
@@ -2079,8 +2118,8 @@ b.mono,.stp b{font-family:var(--f-body)!important;font-variant-numeric:tabular-n
 <script>
 (function(){
 const AREAS={work:"Work",study:"Study",fyp:"FYP",idp:"IDP",src:"SRC",personal:"Personal",extg:"Google",extm:"Outlook"};
-const COLLS=["tasks","events","milestones","routines","projects","classes","refs","logbook","pages","docs","plans","cats","tx","goals","trips","workouts","worklog","prefs"];
-const S={tasks:{},events:{},milestones:{},routines:{},projects:{},classes:{},refs:{},logbook:{},pages:{},docs:{},plans:{},cats:{},tx:{},goals:{},trips:{},workouts:{},worklog:{},prefs:{}};
+const COLLS=["tasks","events","milestones","routines","projects","classes","refs","logbook","pages","docs","plans","cats","tx","goals","trips","workouts","worklog","receipts","prefs"];
+const S={tasks:{},events:{},milestones:{},routines:{},projects:{},classes:{},refs:{},logbook:{},pages:{},docs:{},plans:{},cats:{},tx:{},goals:{},trips:{},workouts:{},worklog:{},receipts:{},prefs:{}};
 const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -2291,7 +2330,7 @@ function dayItems(d){
   customPages().forEach(p=>{if(p.deadline===d)out.push({kind:"Deadline",coll:"pages",id:p.id,title:p.title,area:p.id,time:""});});
   spans().forEach(p=>{if(p.start<=d&&p.end>=d)out.push({kind:p.kind==="trip"?"Trip":p.kind==="off"?"Day off":p.kind==="goal"?"Goal work":"Plan",coll:p.coll,id:p.id,title:p.title,area:p.area,time:"",done:p.done,label:p.start===p.end?(p.kind==="trip"?"Trip":areaName(p.area)):"Day "+(daysBetween(p.start,d)+1)+" of "+(daysBetween(p.start,p.end)+1)});});
   trips().forEach(t=>(t.items||[]).forEach(x=>{if(x.day===d&&x.t)out.push({kind:"Trip",coll:"trips",id:t.id,title:x.x,area:"trip",time:x.t,label:t.title});}));
-  workouts().forEach(w=>{if(w.date===d)out.push({kind:"Workout",coll:"workouts",id:w.id,title:wName(w),area:"fit",time:w.time||"",label:w.mins?w.mins+" min":"Workout",done:w.state==="done"});});
+  workouts().forEach(w=>{if(w.date===d)out.push({kind:"Workout",coll:"workouts",id:w.id,title:wName(w),area:"fit",time:w.time||"",label:w.mins?fmtIn(Math.round(w.mins)):"Workout",done:w.state==="done"});});
   if(typeof extItems==="function")extItems(d).forEach(x=>out.push(x));
   return out.sort((a,b)=>(a.time||"").localeCompare(b.time||""));
 }
@@ -2626,6 +2665,7 @@ const FORMS={
 let cur=null;
 const dlg=document.getElementById("dlg");
 function openForm(kind,id,preset){
+  if(kind==="workout"&&id&&!S.workouts[id]){const w=workouts().find(x=>x.id===id);if(w&&stUrl(w))window.open(stUrl(w),"_blank","noopener");return;}
   if(readOnly){toast("You can view this but not change it.");return;}
   const F=FORMS[kind];const coll=F.coll;
   const existing=id?(S[coll][id]||{}):{};
@@ -4867,7 +4907,7 @@ async function pwHash(email,pass){
   const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveBits"]);
   return b64url(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:new TextEncoder().encode("dash-io|"+email.trim().toLowerCase()),iterations:150000},k,256));
 }
-function accSignedOut(msg){ACC.tok="";ACC.user=null;ACC.cursor=0;ACC.merged=false;ACC.out={};outSave();accSave();ACC.err=msg||"";renderSyncBtn();renderAuthDlg();if(msg)toast(msg,null,5000);}
+function accSignedOut(msg){stClear();ACC.tok="";ACC.user=null;ACC.cursor=0;ACC.merged=false;ACC.out={};outSave();accSave();ACC.err=msg||"";renderSyncBtn();renderAuthDlg();if(msg)toast(msg,null,5000);}
 async function accSignedIn(j){
   ACC.tok=j.token;ACC.user=j.user;ACC.cursor=0;ACC.merged=false;ACC.err="";accSave();
   const d=document.getElementById("authDlg");if(d&&d.open)d.close();
@@ -4920,7 +4960,7 @@ function syncSoon(){if(!syncOn())return;clearTimeout(syncT);syncT=setTimeout(()=
 function accStartup(){
   if(!accCan())return;
   renderSyncBtn();
-  if(syncOn())syncNow();
+  if(syncOn()){stBoot();syncNow().then(()=>{if(ST.on||view==="fitness")stLoad();});}
   setInterval(()=>{if(!document.hidden&&syncOn()&&Date.now()-ACC.last>20000)syncNow();},5000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&syncOn())syncNow();});
   window.addEventListener("online",()=>{if(syncOn())syncNow();});
@@ -5043,19 +5083,19 @@ async function aiAsk(system,messages,opts){
     const {text}=await sampleFn(conv,{modelTier:opts.tier||"quick",cache:false});return String(text||"").trim();
   }
   if(!(typeof syncOn==="function"&&syncOn()))throw {code:"need_account"};
-  const j=await api("POST","/ai/chat",{system,messages,max:opts.max||700});ACC.aiLeft=j.left;return String(j.text||"");
+  const j=await api("POST","/ai/chat",Object.assign({system,messages,max:opts.max||700},opts.image?{image:opts.image}:{}));ACC.aiLeft=j.left;return String(j.text||"");
 }
 async function aiJson(prompt,opts){
   opts=opts||{};
   if(sampleFn&&sampleFn.json&&!opts.images){try{return await sampleFn.json(prompt,{modelTier:"quick"});}catch(e){if(e&&e.code&&e.code!=="invalid_json")throw e;}}
   if(sampleFn&&opts.images)return sampleFn.json(prompt,{images:opts.images});
-  const t=await aiAsk("Reply with only valid JSON. No explanation and no code fences.",[{role:"user",content:prompt}],{max:opts.max||1500});
+  const t=await aiAsk("Reply with only valid JSON. No explanation and no code fences.",[{role:"user",content:prompt}],{max:opts.max||1500,image:opts.images&&opts.images[0]?await blobUrl64(opts.images[0]):""});
   const m=t.match(/[\[{][\s\S]*[\]}]/);if(!m)throw {code:"invalid_json"};
   try{return JSON.parse(m[0]);}catch(e){throw {code:"invalid_json"};}
 }
 function aiErr(c){
   return c==="need_account"?"Sign in with the ☁ button to use AI in the app.":c==="ai_daily"?"You've used today's 40 AI requests. More tomorrow.":c==="ai_quota"?"dash-io's free AI allowance is used up for today. Try again tomorrow.":
-    c==="too_long"?"That's too long for the AI. Try a shorter question.":c==="not_granted"||c==="sampling_disabled"?"Claude isn't allowed to answer for this dashboard.":c==="rate_limited"?"Too many requests right now. Try again in a minute.":
+    c==="bad_image"?"The photo couldn't be sent.":c==="too_long"?"That's too long for the AI. Try a shorter question.":c==="not_granted"||c==="sampling_disabled"?"Claude isn't allowed to answer for this dashboard.":c==="rate_limited"?"Too many requests right now. Try again in a minute.":
     c==="invalid_json"?"The AI's answer couldn't be read. Try again.":"The AI couldn't answer right now. Try again.";
 }
 function fmtAi(t){
@@ -5268,13 +5308,14 @@ const IC={
   fitness:'<path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>',travel:'<path d="M20.5 4.500a2 2 0 0 0-2.8 0L14 8 5.5 6 4 7.500l7 3.5-3.2 3.2-2.3-.400L4 15.300l3 1.7 1.7 3 1.5-1.5-.4-2.300L13 13l3.5 7 1.5-1.500L16 10l4.5-3.700a2 2 0 0 0 0-1.800z"/>',
   prayer:'<path d="M12 3v2M5 20v-6a7 7 0 0 1 14 0v6M3 20h18M9.5 20v-3.500a2.5 2.5 0 0 1 5 0V20"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',plus:'<path d="M12 5.500v13M5.5 12h13"/>',chev:'<path d="M7 10l5 5 5-5"/>',task:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.200l2.4 2.4 4.6-5"/>',
   event:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/>',cat:'<path d="M4 11.500V5.500A1.5 1.5 0 0 1 5.5 4h6l8.5 8.5-7.5 7.500z"/><path d="M8.5 8.500h.01"/>',gear:'<path d="M5 7h9M18 7h1M5 17h1M10 17h9M5 12h3M12 12h7"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/><circle cx="10" cy="12" r="2"/>',look:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.500a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/>',
-  page:'<path d="M6 3.500h8l4.5 4.500v12a.5.5 0 0 1-.5.500H6a.5.5 0 0 1-.5-.500v-16A.5.5 0 0 1 6 3.500z"/><path d="M12 11v6M9 14h6"/>',cloud:'<path d="M7 18a4.5 4.5 0 0 1-.6-8.960A6 6 0 0 1 18 8.500a4 4 0 0 1-.5 9.500z"/>',link:'<path d="M9.5 14.500l5-5M8 11l-2 2a3.5 3.5 0 0 0 5 5l2-2M16 13l2-2a3.5 3.5 0 0 0-5-5l-2 2"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',star:'<path d="M12 4l2.4 5 5.5.7-4 3.8 1 5.5-4.9-2.700L7.1 19l1-5.5-4-3.8 5.5-.700z"/>',bell:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9M10.3 20a2 2 0 0 0 3.4 0"/>',play:'<path d="M8 5.500l10 6.5-10 6.500z"/>',stop:'<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>'
+  page:'<path d="M6 3.500h8l4.5 4.500v12a.5.5 0 0 1-.5.500H6a.5.5 0 0 1-.5-.500v-16A.5.5 0 0 1 6 3.500z"/><path d="M12 11v6M9 14h6"/>',cloud:'<path d="M7 18a4.5 4.5 0 0 1-.6-8.960A6 6 0 0 1 18 8.500a4 4 0 0 1-.5 9.500z"/>',link:'<path d="M9.5 14.500l5-5M8 11l-2 2a3.5 3.5 0 0 0 5 5l2-2M16 13l2-2a3.5 3.5 0 0 0-5-5l-2 2"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',star:'<path d="M12 4l2.4 5 5.5.7-4 3.8 1 5.5-4.9-2.700L7.1 19l1-5.5-4-3.8 5.5-.700z"/>',bell:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9M10.3 20a2 2 0 0 0 3.4 0"/>',play:'<path d="M8 5.500l10 6.5-10 6.500z"/>',stop:'<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>',
+  receipt:'<path d="M6 3.5h12v17l-2.4-1.6-2.400 1.600-2.400-1.600-2.400 1.600L6 20.500z"/><path d="M9 8.500h6M9 12.500h6"/>',scan:'<path d="M4 8.500V6a2 2 0 0 1 2-2h2.500M15.500 4H18a2 2 0 0 1 2 2v2.500M20 15.500V18a2 2 0 0 1-2 2h-2.500M8.500 20H6a2 2 0 0 1-2-2v-2.500M4 12h16"/>'
 };
 Object.assign(ICONS,{desk:ic(IC.home),year:ic(IC.year),month:ic(IC.month),goals:ic(IC.goals),fitness:ic(IC.fitness),travel:ic(IC.travel),prayer:ic(IC.prayer),work:ic(IC.work),money:ic(IC.money)});
 const PAGE_META={
   desk:["Overview","Today, what matters and what is next"],year:["Year","The whole year on one board"],month:["Month and tasks","Calendar, to-do list and daily plan"],timetable:["Timetable","Weekly classes or shifts"],
-  goals:["Goals","Life goals, savings and habits"],fitness:["Fitness","Workouts, weekly target and weight"],travel:["Travel","Trips, itinerary and packing"],prayer:["Prayer times","Subuh to Isyak for your zone"],music:["Music","What you're listening to"],
-  work:["Work","Task board, hours and projects"],fyp:["FYP","Final Year Project"],idp:["IDP","Integrated Design Project"],money:["Money","What comes in and goes out"]
+  goals:["Goals","Life goals, savings and habits"],fitness:["Fitness","Gym, cardio, Strava and weight"],travel:["Travel","Trips, itinerary and packing"],prayer:["Prayer times","Subuh to Isyak for your zone"],music:["Music","What you're listening to"],
+  work:["Work","Task board, hours and projects"],fyp:["FYP","Final Year Project"],idp:["IDP","Integrated Design Project"],money:["Money","Spending, receipts and tax relief"]
 };
 const pageName=v=>isCustom(v)?pageTitle(v):(PAGE_META[v]||["dash-io"])[0];
 const GROUPS=[
@@ -5325,7 +5366,7 @@ function openMenu(btn,html,cls){
 }
 function closeMenu(){const m=document.getElementById("menu");if(!m||m.hidden)return;m.hidden=true;document.body.classList.remove("sheet-on");if(menuFor&&menuFor.setAttribute)menuFor.setAttribute("aria-expanded","false");menuFor=null;}
 const mi=(act,icon,t,s,attr)=>'<button type="button" class="mi" data-act="'+act+'" '+(attr||"")+'><span class="mi-i">'+icon+'</span><span class="mi-t"><b>'+t+'</b>'+(s?'<small>'+s+'</small>':"")+'</span></button>';
-const ADDS=[["task","Task",IC.task],["event","Event",IC.event],["plan","Plan",IC.year],["tx","Money",IC.money],["workout","Workout",IC.fitness],["goal","Goal",IC.goals],["trip","Trip",IC.travel],["work","Hours",IC.work]];
+const ADDS=[["task","Task",IC.task],["event","Event",IC.event],["plan","Plan",IC.year],["tx","Money",IC.money],["workout","Workout",IC.fitness],["goal","Goal",IC.goals],["trip","Trip",IC.travel],["receipt","Receipt",IC.receipt],["work","Hours",IC.work]];
 function openAdd(btn){
   openMenu(btn,'<div class="menu-h">Add</div><div class="add-g">'+ADDS.map(([k,l,i])=>'<button type="button" class="add-b" data-act="x-add" data-kind="'+k+'"><span>'+ic(i,20)+'</span>'+l+'</button>').join("")+'</div>','right add');
 }
@@ -5338,6 +5379,7 @@ function addNew(k){
   else if(k==="workout")openForm("workout",null,{date:TODAY,state:"done",type:"Gym"});
   else if(k==="goal")openForm("goal",null,{kind:"money",start:TODAY,deadline:yr.y+"-12-31"});
   else if(k==="trip")openForm("trip",null,{start:addDays(TODAY,30),end:addDays(TODAY,33)});
+  else if(k==="receipt"){go("money");document.getElementById(MQ.matches?"rcCam":"rcIn").click();}
   else if(k==="work")openForm("hours",null,{date:TODAY,area:"work"});
 }
 function openMe(btn){
@@ -5420,11 +5462,23 @@ function vzLine(id,o){
   const every=o.every||Math.ceil(n/(W<460?5:8));let xl="";for(let i=0;i<n;i+=every)xl+='<text x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="'+(i===0?"start":"middle")+'">'+esc(o.x(i))+'</text>';
   const path=s=>{let d="",on=false;s.vals.forEach((v,i)=>{if(v==null){return;}d+=(on?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1);on=true;});return d;};
   const lines=o.series.map(s=>{const li=s.vals.reduce((a,v,i)=>v!=null?i:a,-1),fi=s.vals.findIndex(v=>v!=null);if(li<0)return "";const d=path(s);
-    return (s.main?'<path class="vz-a" d="'+d+"L"+X(li).toFixed(1)+" "+Y(mn)+"L"+X(fi).toFixed(1)+" "+Y(mn)+'Z"/>':"")+'<path class="vz-l '+(s.main?"main":"ctx")+'" pathLength="1" d="'+d+'"/>'+(s.main?'<circle class="vz-e" cx="'+X(li).toFixed(1)+'" cy="'+Y(s.vals[li]).toFixed(1)+'" r="4.5"/>':"");}).join("");
+    return (s.main?'<path class="vz-a" d="'+d+"L"+X(li).toFixed(1)+" "+Y(mn)+"L"+X(fi).toFixed(1)+" "+Y(mn)+'Z"/>':"")+'<path class="vz-l '+(s.main?"main":"ctx")+'" pathLength="1" d="'+d+'"/>'+(o.dots&&s.main?s.vals.map((v,i)=>v==null||i===li?"":'<circle class="vz-d" cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="3.5"/>').join(""):"")+(s.main?'<circle class="vz-e" cx="'+X(li).toFixed(1)+'" cy="'+Y(s.vals[li]).toFixed(1)+'" r="4.5"/>':"");}).join("");
   const ref=o.ref?'<line class="vz-r" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(o.ref.v).toFixed(1)+'" y2="'+Y(o.ref.v).toFixed(1)+'"/><text class="vz-rt" x="'+(W-R)+'" y="'+(Y(o.ref.v)-6).toFixed(1)+'" text-anchor="end">'+esc(o.ref.label)+'</text>':"";
   el.innerHTML='<svg class="vz" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.label||"Chart")+'"><g class="vz-g">'+g+xl+'</g>'+lines+ref+'<g class="vz-h" hidden><line y1="'+T+'" y2="'+(H-B)+'"/></g></svg>'+
     (o.series.length>1?'<div class="vz-k">'+o.series.map(s=>'<span><i class="'+(s.main?"cur":"ctx")+'"></i>'+esc(s.name)+'</span>').join("")+'</div>':"");
   VZ[id]={X,n,o};
+}
+/* stacked columns: one bar per week, one colour per kind, 2px gaps so the parts stay readable without colour */
+function vzStack(id,o){
+  const el=document.getElementById(id);if(!el)return;const n=o.series[0].vals.length,tot=Array.from({length:n},(_,i)=>o.series.reduce((a,s)=>a+s.vals[i],0));
+  const W=Math.max(240,el.clientWidth||600),H=o.h||220,L=o.l||34,R=8,T=16,B=26,mx=Math.max(1,...tot),stp=niceMax(mx/3.2),top=stp*Math.ceil(mx/stp),bw=Math.min(34,(W-L-R)/n-6);
+  const X=i=>L+(i+.5)*(W-L-R)/n,Y=v=>T+(1-v/top)*(H-T-B),ev=Math.ceil(n/Math.floor((W-L)/46));let g="";
+  for(let v=0;v<=top+1e-9;v+=stp)g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/><text x="'+(L-8)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+(o.axis||fmtNum)(v)+'</text>';
+  const bars=tot.map((t,i)=>{let y0=Y(0),h="";const last=o.series.reduce((a,s,k)=>s.vals[i]>0?k:a,-1),x=X(i)-bw/2;
+    o.series.forEach((s,k)=>{const v=s.vals[i];if(!(v>0))return;const hh=Math.max(3,v/top*(H-T-B)),gap=k<last&&hh>4?2:0,y1=y0-hh+gap,r=k===last?Math.min(4,hh-gap,bw/2):0;
+      h+='<path style="--i:'+i+';fill:var(--'+s.col+')" class="vz-s" d="M'+x.toFixed(1)+' '+y0.toFixed(1)+'V'+(y1+r).toFixed(1)+(r?'q0 '+(-r)+' '+r+' '+(-r):"")+'h'+(bw-2*r).toFixed(1)+(r?'q'+r+' 0 '+r+' '+r:"")+'V'+y0.toFixed(1)+'Z"/>';y0-=hh;});return h;}).join("");
+  el.innerHTML='<svg class="vz" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.label||"Chart")+'"><g class="vz-g">'+g+tot.map((v,i)=>(n-1-i)%ev?"":'<text x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+esc(o.x(i))+'</text>').join("")+'</g>'+bars+'<g class="vz-h" hidden><line y1="'+T+'" y2="'+(H-B)+'"/></g></svg>';
+  VZ[id]={X,n,o:{x:o.xl||o.x,fmt:o.fmt,series:o.series.map(s=>({name:s.name,vals:s.vals.map(v=>v||null)}))}};
 }
 function vzBars(id,o){
   const el=document.getElementById(id);if(!el)return;const W=Math.max(240,el.clientWidth||600),H=o.h||180,L=o.l||34,R=8,T=20,B=26,n=o.vals.length,mx=Math.max(1,o.ref?o.ref.v:0,...o.vals),stp=niceMax(mx/2.4),top=stp*Math.ceil(mx/stp),bw=Math.min(34,(W-L-R)/n-6);
@@ -5856,6 +5910,7 @@ const mLabel=m=>MONTHS[Number(m.slice(5))-1]+" "+m.slice(0,4);
 const catSelect=(t,act)=>'<select class="field cat-s" data-mcat="'+esc(t.id)+'" aria-label="Category for '+esc(t.merchant||"payment")+'"><option value="">Choose category</option>'+(t.dir==="in"?INCATS:mcats()).map(c=>'<option value="'+c[0]+'"'+(catOf(t)===c[0]?" selected":"")+'>'+esc(c[1])+'</option>').join("")+'</select>';
 function cumul(m,upto){const dim=new Date(Number(m.slice(0,4)),Number(m.slice(5)),0).getDate(),v=Array(31).fill(null),d=Array(32).fill(0);txs().forEach(t=>{if(t.date.slice(0,7)===m&&counts(t)&&t.dir==="out")d[Number(t.date.slice(8))]+=Number(t.amount)||0;});let r=0;for(let i=1;i<=dim;i++){r+=d[i];if(!upto||i<=upto)v[i-1]=Math.round(r*100)/100;}return v;}
 function renderMoney(){
+  rcLate();
   const el=document.getElementById("viewMoney"),m=moUi.m,s=monthSum(m),p=pref("money"),bud=Number(p.budget)||0,all=txs(),cur=m===TODAY.slice(0,7),day=Number(TODAY.slice(8)),pm=addMonth(m,-1),ps=monthSum(pm);
   const look=needLook(),cs=pref("capture"),dim=new Date(Number(m.slice(0,4)),Number(m.slice(5)),0).getDate();
   const chip=cs.key&&accCan()?(cap.st&&cap.st.last?"Auto-capture on · last "+ago(new Date(cap.st.last).toISOString()):"Auto-capture ready"):"Set up auto-capture";
@@ -5869,6 +5924,7 @@ function renderMoney(){
       (t.dup?'<span class="rowb"><button class="btn small" type="button" data-act="x-txdup" data-id="'+esc(t.id)+'" data-v="drop">Same payment, remove</button><button class="btn small" type="button" data-act="x-txdup" data-id="'+esc(t.id)+'" data-v="keep">Count both</button></span>':t.cur&&t.cur!=="RM"?'<button class="btn small" type="button" data-act="edit" data-kind="tx" data-id="'+esc(t.id)+'">Enter RM amount</button>':catSelect(t))+'</div>').join("")+(look.length>6?'<div class="muted cap">'+(look.length-6)+' more after these</div>':"")+'</section>':"")+
     '<div class="figs"><div class="card"><span>'+(bud?(s.out>bud?"Over budget":"Left to spend"):"Net this month")+'</span><b'+(bud&&s.out>bud?' class="bad"':"")+'>'+rm0(bud?Math.abs(bud-s.out):Math.abs(s.in-s.out))+'</b><small>'+(bud?(cur&&s.out<bud?rm0((bud-s.out)/Math.max(1,dim-day+1))+" a day until "+dim+" "+MON[Number(m.slice(5))-1]:"Budget "+rm0(bud)):!s.in&&!s.out?"Nothing tracked yet":s.in>=s.out?"More came in than went out":"More went out than came in")+'</small></div>'+
       '<div class="card"><span>Money out</span><b>'+rm0(s.out)+'</b><small>'+(ps.out?rm0(ps.out)+" in "+MON[Number(pm.slice(5))-1]:"First month tracked")+'</small></div><div class="card"><span>Money in</span><b>'+rm0(s.in)+'</b><small>'+(ps.in?rm0(ps.in)+" in "+MON[Number(pm.slice(5))-1]:"&nbsp;")+'</small></div></div>'+
+    rcCard()+
     '<div class="mo-g"><div class="col"><section class="card"><div class="card-head"><div><h2>Spending through the month</h2><div class="muted cap">Running total by day</div></div><button class="btn small ghost" type="button" data-act="x-budget">'+(bud?"Edit budget":"Set a budget")+'</button></div>'+(all.length?'<div id="vzMoney"></div>':'<p class="empty">Your first payment starts the line.</p>')+'</section>'+
       '<section class="card"><div class="card-head"><h2>'+(moUi.cat?esc(moUi.cat==="none"?"Not sorted":mcatName(moUi.cat)):"Payments")+'</h2>'+(moUi.cat?'<button class="btn small ghost" type="button" data-act="x-mcat" data-c="">Show all</button>':'<button class="btn small ghost" type="button" data-act="x-cap" data-v="paste">Paste a notification</button>')+'</div>'+(rows?'<div class="tx-l">'+rows+'</div>'+(list.length>shown.length?'<button class="btn small ghost" type="button" data-act="x-txall">Show all '+list.length+'</button>':""):'<p class="empty">No payments in '+mLabel(m)+'.</p>')+'</section></div>'+
     '<div class="col"><section class="card"><div class="card-head"><h2>Where it goes</h2><button class="btn small ghost" type="button" data-act="x-budget">Budgets</button></div>'+(cats.length||extra.length?'<div class="wc">'+cats.concat(extra).map(([c,v])=>{const b=Number(bd[c])||0;return '<button type="button" class="wc-r'+(moUi.cat===c?" on":"")+'" data-act="x-mcat" data-c="'+c+'"><span>'+esc(c==="none"?"Not sorted":mcatName(c))+'</span><b class="mono">'+rm0(v)+(b?'<small> of '+rm0(b)+'</small>':"")+'</b><i class="meter'+(b&&v>b?" bad":"")+'"><i style="width:'+Math.max(v?2:0,Math.min(100,v/(b||mx)*100)).toFixed(1)+'%"></i></i></button>';}).join("")+'</div>':'<p class="empty">Categories fill in as payments arrive.</p>')+'</section>'+
@@ -5880,7 +5936,7 @@ function learnCat(id,c){
   if(k&&c&&t.src!=="manual"){const map=Object.assign({},pref("rules").map||{});map[t.dir+":"+k]=c;setPref("rules",{map});toast((t.merchant||"This shop")+" goes to "+mcatName(c)+" from now on");}
 }
 function openBudget(){
-  if(noEdit())return;const p=pref("money"),b=p.budgets||{},el=document.getElementById("capBody");
+  if(noEdit())return;cap.open=false;const p=pref("money"),b=p.budgets||{},el=document.getElementById("capBody");
   el.innerHTML='<div class="card-head"><h3>Monthly budget</h3><button class="icon-btn" type="button" data-act="x-close" aria-label="Close">'+ic(IC.x,16)+'</button></div><form data-sf="budget" class="bg-f"><div class="fl"><label for="bgAll">Total for the month (RM)</label><input class="field" id="bgAll" name="total" type="number" min="0" step="any" inputmode="decimal" value="'+(p.budget||"")+'" placeholder="e.g. 1200"></div><div class="lbl">By category (optional)</div><div class="bg-g">'+mcats().map(c=>'<label><span>'+esc(c[1])+'</span><input class="field" name="b_'+c[0]+'" type="number" min="0" step="any" inputmode="decimal" value="'+(b[c[0]]||"")+'"></label>').join("")+'</div><div class="fl"><label for="bgNew">Add a spending category</label><input class="field" id="bgNew" name="newcat" maxlength="30" placeholder="e.g. Car loan"></div><div class="dlg-foot"><button class="btn primary" type="submit" style="margin-left:auto">Save</button></div></form>';
   const d=document.getElementById("capDlg");try{if(!d.open)d.showModal();}catch(e){d.setAttribute("open","");}
 }
@@ -5921,6 +5977,198 @@ function addPasted(text){
   toast((r.dir==="in"?"+":"")+mny(r.amount,r.cur)+(r.merchant?" · "+r.merchant:"")+" added");return true;
 }
 
+/* ---------- receipts and tax relief ----------
+   Limits: LHDN e-Buletin 3/2026 (Year of Assessment 2026, Public Ruling 5/2026). 2025 differences: LHDN list for YA 2025. */
+const RELIEF=[
+  ["lifestyle","Lifestyle",2500,"Books, laptop, phone or tablet, internet bill, self-improvement course"],
+  ["sports","Sports",1000,"Equipment, court or facility hire, gym, training, competition entry"],
+  ["medical","Medical",10000,"Serious illness and fertility treatment, with the four below inside the same limit"],
+  ["vaccine","Vaccination",1000,"","medical"],["dental","Dental",1000,"","medical"],["checkup","Health check-up and tests",1000,"","medical"],["learning","Learning support for a child",10000,"","medical"],
+  ["tourism","Attractions and culture",1000,"Entry tickets in Malaysia, arts and cultural programmes. Not hotels or tours"],
+  ["education","Your own study fees",7000,"Upskilling courses count up to RM2,000 of this"],
+  ["parents","Parents and grandparents",8000,"Medical, dental and care costs"],
+  ["childcare","Childcare and kindergarten",3000,"Registered centres"],
+  ["breastfeeding","Breastfeeding equipment",1000,"Working mothers, once every two years"],
+  ["ev","EV charging and home equipment",2500,"EV charging, food waste composter or grinder, CCTV"],
+  ["insurance","Education and medical insurance",4000,""],["life","Life insurance or family takaful",3000,""],["prs","Private retirement scheme",3000,""],["sspn","SSPN savings",8000,"Deposits minus withdrawals in the year"],
+  ["disabled","Equipment for a disabled person",6000,""],["donation","Approved donation",0,"Needs an official tax-exempt receipt"],["zakat","Zakat",0,"Taken off the tax itself, not your income"]
+];
+const relOf=k=>RELIEF.find(r=>r[0]===k),relName=k=>(relOf(k)||["",""])[1];
+const relMax=(k,y)=>y<2026&&k==="tourism"?-1:y<2026&&k==="learning"?6000:(relOf(k)||[0,0,0])[2];
+const rcUi={y:Number(TODAY.slice(0,4)),rel:"",all:false},RC={q:[],cur:null,n:0,of:0};
+const receipts=()=>listOf("receipts").filter(r=>isDate(r.date)).sort((a,b)=>b.date.localeCompare(a.date)||String(b.createdAt||"").localeCompare(String(a.createdAt||"")));
+/* what each relief adds up to in one year, never more than its limit */
+function relSum(y){
+  const raw={},c={},g={};receipts().forEach(r=>{if(Number(r.date.slice(0,4))===y)(r.claims||[]).forEach(x=>{if(relOf(x.r))raw[x.r]=(raw[x.r]||0)+(Number(x.a)||0);});});
+  RELIEF.forEach(([k,,,,up])=>{const m=relMax(k,y),v=raw[k]||0;c[k]=m<0?0:m?Math.min(m,v):v;if(up)g[up]=(g[up]||0)+c[k];});
+  const med=(c.medical||0)+(g.medical||0);let total=0;RELIEF.forEach(([k,,,,up])=>{if(!up&&k!=="zakat")total+=k==="medical"?Math.min(relMax("medical",y),med):c[k];});
+  return {raw,c,med,total};
+}
+function rcCard(){
+  const y=rcUi.y,all=receipts().filter(r=>Number(r.date.slice(0,4))===y),s=relSum(y),list=rcUi.rel?all.filter(r=>(r.claims||[]).some(x=>x.r===rcUi.rel||(relOf(x.r)||[])[4]===rcUi.rel)):all,shown=rcUi.all?list:list.slice(0,6),touch=(()=>{try{return matchMedia("(pointer:coarse)").matches;}catch(e){return false;}})();
+  const meter=(k,v,sub)=>{const m=relMax(k,y),over=m>0&&v>m;return '<button type="button" class="wc-r'+(sub?" sub":"")+(rcUi.rel===k?" on":"")+'" data-act="x-rel" data-v="'+k+'"><span>'+esc(relName(k))+'</span><b class="mono">'+rm0(v)+(m>0?'<small> of '+rm0(m)+'</small>':"")+'</b>'+(m>0?'<i class="meter"><i style="width:'+Math.max(v?2:0,Math.min(100,v/m*100)).toFixed(1)+'%"></i></i>':"")+(over?'<small class="wide">'+rm0(v-m)+' is above the limit and doesn\'t count</small>':"")+'</button>';};
+  const base=["lifestyle","sports","medical"].concat(y>=2026?["tourism"]:[]),tops=RELIEF.filter(r=>!r[4]&&relMax(r[0],y)>=0&&(base.includes(r[0])||s.raw[r[0]])||(r[0]==="medical"&&s.med));
+  const meters=tops.map(r=>r[0]==="medical"?meter("medical",(s.raw.medical||0)+["vaccine","dental","checkup","learning"].reduce((a,k)=>a+s.c[k],0))+RELIEF.filter(x=>x[4]==="medical"&&s.raw[x[0]]).map(x=>meter(x[0],s.raw[x[0]],true)).join(""):meter(r[0],s.raw[r[0]]||0)).join("");
+  return '<section class="card rc" id="rcCard"><div class="rc-l"><div class="card-head"><div><h2>Receipts</h2><div class="muted cap">Scan one and dash-io sorts it into your spending and tax relief</div></div></div>'+
+    '<div class="rowb"><button class="btn primary" type="button" data-act="x-scan" data-v="'+(touch?"cam":"file")+'">'+ic(IC.scan,17)+(touch?"Scan receipt":"Add a receipt")+'</button>'+(touch?'<button class="btn" type="button" data-act="x-scan" data-v="file">From photos or files</button>':"")+'</div>'+
+    (rcUi.rel?'<div class="card-head rc-f"><b>'+esc(relName(rcUi.rel))+'</b><button class="btn small ghost" type="button" data-act="x-rel" data-v="">Show all</button></div>':"")+
+    (shown.length?'<div class="tx-l">'+shown.map(r=>'<button type="button" class="tx" data-act="x-rc" data-id="'+esc(r.id)+'"><span class="tx-a">'+ic(IC.receipt,17)+'</span><span class="tx-t"><b>'+esc(r.shop||"Receipt")+'</b><small>'+esc([shortDate(r.date),(r.claims||[]).map(x=>relName(x.r)+" relief").join(", "),mcatName(r.cat)].filter(Boolean).join(" · "))+'</small></span><b class="mono tx-n">'+rm2(r.total)+'</b></button>').join("")+'</div>'+(list.length>shown.length?'<button class="btn small ghost" type="button" data-act="x-rcall">Show all '+list.length+'</button>':""):'<p class="empty">'+(rcUi.rel?"No "+y+" receipts for this relief.":touch?"Take a photo of a paper receipt, or pick a screenshot or PDF of an online one.":"Choose a photo, screenshot or PDF, or drop it here.")+'</p>')+'</div>'+
+    '<div class="rc-r"><div class="card-head"><div><h2>Tax relief '+y+'</h2><div class="muted cap">'+(s.total?rm2(s.total)+" from your receipts so far":"Nothing counted yet")+'</div></div><div class="rowb"><button class="icon-btn" type="button" data-act="x-rcy" data-n="-1" aria-label="Previous year">‹</button><button class="icon-btn" type="button" data-act="x-rcy" data-n="1" aria-label="Next year"'+(y>=Number(TODAY.slice(0,4))+1?" disabled":"")+'>›</button></div></div><div class="wc">'+meters+'</div>'+
+    '<p class="muted cap rc-n">'+(y>=2027?"Showing the 2026 limits. LHDN hasn't published the final 2027 list yet.":"Limits are LHDN's for assessment year "+y+".")+' This is a guide, so check the conditions with LHDN before you file. Keep receipts for 7 years.</p></div></section>';
+}
+const RC_PROMPT="You read Malaysian receipts, invoices and e-receipts (Malay, English or Chinese) and sort them for spending and for LHDN personal income tax relief.\nReply with only one JSON object in this shape:\n{\"receipt\":true,\"shop\":\"\",\"date\":\"YYYY-MM-DD\",\"total\":0,\"cur\":\"MYR\",\"cat\":\"\",\"items\":[{\"n\":\"\",\"a\":0,\"relief\":\"\"}],\"why\":\"\"}\nRules:\n- receipt: false when the image is not a receipt, bill, invoice or ticket.\n- shop: the business name in normal capitals, without SDN BHD or a branch address.\n- date: Malaysian receipts write day first, so 03/12/2026 is 2026-12-03. Use \"\" when it isn't printed.\n- total: the final amount to pay after tax and rounding. Never the cash given or the change.\n- items: each line, at most 25. a is the amount printed at the end of that line. When a line says x2, keep the printed amount and don't divide it. Leave out subtotal, tax, rounding, payment and change.\n- cat, one of: food, groceries, transport, bills, shopping, fun, health, study, family, travel, savings, other.\n- relief, for each item, one key from this list, or \"\" when none fits:\nlifestyle = books, e-books, journals, magazines, newspapers; personal computer, smartphone or tablet; home internet or phone data bill; self-improvement course\nsports = sports equipment, sports facility hire or entry, gym membership, sports training, competition entry\nmedical = treatment of a serious illness (cancer, kidney failure, heart attack and similar), fertility treatment\nvaccine = any vaccination\ndental = dental check-up or treatment\ncheckup = full medical check-up, mental health consultation, disease screening test, home health monitor such as a blood pressure or glucose meter, self-test kit\nlearning = assessment or therapy for a child with a learning disability\nparents = medical, dental or care costs for the buyer's parents or grandparents\neducation = tuition fees for the buyer's own college, university or professional course\nchildcare = registered nursery, kindergarten, day care or transit centre\nbreastfeeding = breast pump and breastfeeding equipment\ntourism = entry ticket to a tourist attraction in Malaysia, or to a cultural or arts programme\nev = electric vehicle charging, food waste composter or grinder, CCTV for the home\ndisabled = basic support equipment for a disabled person\ninsurance = education or medical insurance or takaful\nlife = life insurance or family takaful\nprs = private retirement scheme or deferred annuity\nsspn = SSPN savings deposit\ndonation = donation with an official tax-exempt receipt\nzakat = zakat or fitrah payment\n- These get no relief: ordinary meals, groceries, clothes, bags, stationery, ordinary medicine, an ordinary clinic visit or consultation fee (even when the same receipt has a vaccine), vitamins, fuel, parking, transport, hotels.\n- why: one short plain sentence that names what decided it.";
+/* photos are made smaller before they are read or saved */
+async function rcBlob(src,max,q){
+  let bm;try{bm=await createImageBitmap(src,{imageOrientation:"from-image"});}catch(e){throw {msg:"This photo type can't be opened here. Save it as JPG or PNG, or take a screenshot of it."};}
+  const k=Math.min(1,max/Math.max(bm.width,bm.height)),cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(bm.width*k));cv.height=Math.max(1,Math.round(bm.height*k));
+  const c=cv.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,cv.width,cv.height);c.drawImage(bm,0,0,cv.width,cv.height);if(bm.close)bm.close();
+  return new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej({msg:"This photo couldn't be read."}),"image/jpeg",q));
+}
+async function rcPdfPage(file){
+  const lib=await loadPdfJs(),doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise,pg=await doc.getPage(1),v=pg.getViewport({scale:1}),vp=pg.getViewport({scale:1300/Math.max(v.width,v.height)}),cv=document.createElement("canvas");
+  cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);const c=cv.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,cv.width,cv.height);await pg.render({canvasContext:c,viewport:vp}).promise;try{doc.destroy();}catch(e){}
+  return new Promise(res=>cv.toBlob(res,"image/jpeg",.85));
+}
+const blobUrl64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result));r.onerror=()=>rej(r.error);r.readAsDataURL(b);});
+/* turns the AI's answer into safe form values */
+function rcClean(j){
+  j=j&&typeof j==="object"?j:{};const n=v=>{const x=Number(String(v==null?"":v).replace(/[^0-9.\-]/g,""));return isFinite(x)&&x>0?Math.round(x*100)/100:0;},total=n(j.total),shop=String(j.shop||"").replace(/\b(sdn\.?|bhd\.?|\(m\))(?=\W|$)/gi,"").replace(/[\s.,]+$/,"").replace(/\s+/g," ").trim().slice(0,80).replace(/^[^a-z]+$/,x=>x.length>4?x.toLowerCase().replace(/(^|[\s\-(&/])([a-z])/g,(m,p,c)=>p+c.toUpperCase()):x);
+  const items=(Array.isArray(j.items)?j.items:[]).slice(0,25).map(x=>({n:String(x&&x.n||"").slice(0,80),a:n(x&&x.a),r:x&&relOf(x.relief)?x.relief:""})).filter(x=>x.n);
+  items.forEach(x=>{if(x.r==="checkup"&&/^\s*(consult|konsult|doctor|doktor|rawatan)/i.test(x.n)&&!/mental|psych|psik|full|penuh|screen|saring/i.test(x.n))x.r="";});
+  const by={};items.forEach(x=>{if(x.r)by[x.r]=(by[x.r]||0)+x.a;});let claims=Object.entries(by).map(([r,a])=>({r,a:Math.round(a*100)/100}));
+  if(claims.length===1&&total&&(items.every(x=>x.r)||!claims[0].a))claims[0].a=total;
+  const sum=claims.reduce((a,c)=>a+c.a,0);if(total&&sum>total)claims.forEach(c=>{c.a=Math.floor(c.a/sum*total*100)/100;});
+  let date=isDate(j.date)&&!isNaN(parse(j.date))&&j.date<=addDays(TODAY,1)&&j.date>addDays(TODAY,-3650)?j.date:"";
+  const rm=!j.cur||/^(myr|rm)$/i.test(String(j.cur));
+  return {shop,date:date||TODAY,noDate:!date,total:rm?total:0,fx:rm?"":String(j.cur).slice(0,4).toUpperCase()+" "+total,cat:mcats().some(c=>c[0]===j.cat)?j.cat:/sport|gym/.test(j.cat||"")?"shopping":autoCat({merchant:shop,dir:"out"})||"other",claims,items:items.map(x=>({n:x.n,a:x.a,r:x.r})),why:String(j.why||"").slice(0,180),not:j.receipt===false};
+}
+const rcEmpty=()=>({shop:"",date:TODAY,total:0,cat:"",claims:[],items:[],why:""});
+function rcPick(files){if(noEdit()||!files.length)return;RC.q=files.slice(0,10);RC.n=0;RC.of=RC.q.length;rcNext();}
+function rcOpen(){cap.open=false;ST.ui=null;renderRc();const d=document.getElementById("capDlg");try{if(!d.open)d.showModal();}catch(e){d.setAttribute("open","");}}
+function rcDrop(){const c=RC.cur;if(c){if(c.ctl)c.ctl.off=true;if(c.url)URL.revokeObjectURL(c.url);}RC.cur=null;}
+async function rcNext(){
+  rcDrop();const file=RC.q.shift();if(!file){const d=document.getElementById("capDlg");if(d.open)d.close();return;}
+  RC.n++;const ctl={off:false},c=RC.cur={step:"read",ctl,file,f:rcEmpty(),note:""};rcOpen();
+  try{
+    const pdf=file.type==="application/pdf"||/\.pdf$/i.test(file.name||"");if(file.size>25*1048576)throw {msg:"This file is over 25 MB."};
+    if(!pdf&&!/^image\//.test(file.type||"image/"))throw {msg:"Choose a photo, a screenshot or a PDF."};
+    let text="";
+    if(pdf){try{text=(await pdfRead(file,3,false)).text.replace(/\s+/g," ").trim();await (c.prep=rcPdfPage(file).then(b=>{c.img=b;}));}catch(e){throw {msg:"This PDF couldn't be opened. It may need a password. Take a screenshot of it instead."};}}
+    else await (c.prep=rcBlob(file,1600,.82).then(b=>{c.img=b;}));
+    if(RC.cur!==c)return;c.url=URL.createObjectURL(c.img);if(ctl.off){rcRead();renderRc();return;}renderRc();
+    if(!aiCan()){c.note=PWA?"Sign in to let dash-io read receipts for you. You can still fill this one in yourself.":"Claude can't read photos in this view, so fill this one in yourself.";throw {soft:1};}
+    if(sampleFn&&text.length<40&&!canImg){c.note="Claude can't read photos in this view, so fill this one in yourself.";throw {soft:1};}
+    const j=text.length>=40?await aiJson(RC_PROMPT+"\n\nReceipt text:\n"+text.slice(0,9000),{max:1500}):await aiJson(RC_PROMPT,{max:1500,images:[await rcBlob(c.img,1400,.85)]});
+    if(ctl.off)return;c.f=rcClean(j);c.ai=true;
+    if(c.f.not)c.note="This doesn't look like a receipt. If it is one, fill in the details.";
+    else if(c.f.fx)c.note="This one is in another currency ("+c.f.fx+"). Enter what you paid in RM.";
+    else if(c.f.noDate)c.note="No date could be read, so today is filled in. Check it.";
+  }catch(e){if(ctl.off)return;if(!(e&&e.soft)){if(e&&e.msg&&!c.img){c.step="bad";c.note=e.msg;renderRc();return;}c.note=e&&e.msg||(aiErr(e&&e.code)+" You can fill it in yourself.");}}
+  c.step="form";renderRc();
+}
+/* the bank notification for the same payment is often already in the list */
+function rcMatch(f,keep){
+  if(!(f.total>0)||!isDate(f.date))return null;const used=new Set(listOf("receipts").filter(r=>r.id!==keep).map(r=>r.txId));
+  return txs().filter(t=>t.dir==="out"&&!t.dup&&t.src!=="receipt"&&(!t.cur||t.cur==="RM")&&Math.abs(Number(t.amount)-f.total)<.005&&Math.abs(daysBetween(t.date,f.date))<=2&&!used.has(t.id)).sort((a,b)=>Math.abs(daysBetween(a.date,f.date))-Math.abs(daysBetween(b.date,f.date)))[0]||null;
+}
+function rcRead(){
+  const c=RC.cur,fm=document.getElementById("rcForm");if(!c||!fm)return;const g=n=>String(new FormData(fm).get(n)||"").trim(),f=c.f;
+  Object.assign(f,{shop:g("shop"),date:g("date"),total:Math.round((Number(g("total"))||0)*100)/100,cat:g("cat")});
+  f.claims=f.claims.map((x,i)=>({r:g("r"+i),a:Math.round((Number(g("a"+i))||0)*100)/100}));const s=fm.querySelector("[name=spend]");if(s)c.spend=s.checked;
+}
+function rcLink(){
+  const c=RC.cur,f=c.f,own=c.id&&S.receipts[c.id],made=own&&own.made&&S.tx[own.txId],lk=own&&!own.made&&S.tx[own.txId],m=made?null:lk||rcMatch(f,c.id);
+  if(made)return '<p class="muted cap" style="margin:0">Its payment in your spending changes with it.</p>';
+  if(m)return '<div class="cap-s ok"><i></i><span>This is the '+rm2(m.amount)+' payment'+(m.merchant?" to "+esc(m.merchant):"")+' on '+shortDate(m.date)+' already in your list, so it isn\'t counted twice.</span></div>';
+  return '<label class="ckx"><input type="checkbox" class="check" name="spend"'+(c.spend===false?"":" checked")+'><span>Add '+(f.total>0?rm2(f.total):"it")+' to my spending</span></label>';
+}
+function renderRc(){
+  const el=document.getElementById("capBody"),c=RC.cur;if(!el||!c)return;const f=c.f;
+  const head='<div class="card-head"><h3>'+(c.id?"Receipt":RC.of>1?"Receipt "+RC.n+" of "+RC.of:"New receipt")+'</h3><button class="icon-btn" type="button" data-act="x-close" aria-label="Close">'+ic(IC.x,16)+'</button></div>',pic=c.url?'<a class="rc-pic" href="'+c.url+'" target="_blank" rel="noopener" aria-label="Open the photo full size"><img src="'+c.url+'" alt="Your receipt"></a>':"";
+  if(c.step==="bad"){el.innerHTML=head+'<div class="note">'+esc(c.note)+'</div><div class="dlg-foot"><button class="btn" type="button" data-act="x-rcskip">'+(RC.q.length?"Next receipt":"Close")+'</button></div>';return;}
+  if(c.step==="read"){el.innerHTML=head+pic+'<div class="cap-s"><span class="reading"><i></i><i></i><i></i></span><span>Reading the shop, date, total and items…</span></div><button class="btn small ghost" type="button" data-act="x-rcman">Fill it in myself</button>';return;}
+  const opt=k=>'<option value="">No tax relief</option>'+RELIEF.map(r=>'<option value="'+r[0]+'"'+(r[0]===k?" selected":"")+'>'+(r[4]?relName(r[4])+": ":"")+esc(r[1])+'</option>').join(""),got=f.claims.filter(x=>x.r);
+  el.innerHTML=head+pic+(c.note?'<div class="note">'+esc(c.note)+'</div>':"")+
+    (c.ai&&!f.not?'<div class="rc-v'+'"><b>'+(got.length?ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>',17)+got.map(x=>esc(relName(x.r))+" relief").join(" and "):"No tax relief on this one")+'</b><span>'+esc(mcatName(f.cat))+' in your spending'+(f.why?". "+esc(f.why):"")+'</span></div>':"")+
+    '<form data-sf="receipt" id="rcForm" class="bg-f"><div class="fl"><label for="rcShop">Shop</label><input class="field" id="rcShop" name="shop" maxlength="80" value="'+esc(f.shop)+'" required></div>'+
+    '<div class="fl-row"><div class="fl"><label for="rcTot">Total (RM)</label><input class="field" id="rcTot" name="total" type="number" min="0.01" step="any" inputmode="decimal" value="'+(f.total?f.total.toFixed(2):"")+'" required></div><div class="fl"><label for="rcDate">Date</label><input class="field" id="rcDate" name="date" type="date" max="'+addDays(TODAY,1)+'" value="'+esc(f.date)+'" required></div></div>'+
+    '<div class="fl"><label for="rcCat">Spending category</label><select class="field" id="rcCat" name="cat">'+mcats().map(x=>'<option value="'+x[0]+'"'+(x[0]===f.cat?" selected":"")+'>'+esc(x[1])+'</option>').join("")+'</select></div>'+
+    '<div class="fl"><span class="lbl">Tax relief</span>'+f.claims.map((x,i)=>'<div class="rc-c"><select class="field" name="r'+i+'" aria-label="Relief type">'+opt(x.r)+'</select><input class="field" name="a'+i+'" type="number" min="0" step="any" inputmode="decimal" value="'+(x.a?Number(x.a).toFixed(2):"")+'" aria-label="Amount that counts, RM"><button class="icon-btn" type="button" data-act="x-rcdelc" data-n="'+i+'" aria-label="Remove this relief">'+ic(IC.x,14)+'</button></div>').join("")+
+      (f.claims.length<4?'<button class="btn small ghost rc-add" type="button" data-act="x-rcaddc">'+(f.claims.length?"Add another relief":"Add tax relief")+'</button>':"")+'</div>'+
+    (f.items.length?'<details class="calp-steps"><summary>'+pl(f.items.length,"item")+' on the receipt</summary><div class="mini-l">'+f.items.map(x=>'<div><span>'+esc(x.n)+(x.r?'<small class="muted"> · '+esc(relName(x.r))+'</small>':"")+'</span><b>'+(x.a?rm2(x.a):"")+'</b></div>').join("")+'</div></details>':"")+
+    '<div id="rcLink">'+rcLink()+'</div>'+
+    '<div class="dlg-foot">'+(c.id?'<button class="btn danger" type="button" data-act="x-rcdel">Delete</button><span class="rowb">'+(c.has?'<button class="btn" type="button" data-act="x-rcopen">Open receipt</button>':""):'<button class="btn" type="button" data-act="x-rcskip">'+(RC.q.length?"Skip":"Discard")+'</button><span class="rowb">')+'<button class="btn primary" type="submit">Save</button></span></div></form>';
+}
+async function rcStore(rid,c,f){
+  const pdf=c.file.type==="application/pdf"||/\.pdf$/i.test(c.file.name||"");
+  if(PWA){const id="d-"+newId(),b=pdf?c.file:c.img,ext=pdf?"pdf":"jpg";await idb.put("pdf","doc-"+id,b);await save("docs",id,{page:"receipts",name:(f.shop||"Receipt").replace(/[\\/:*?"<>|]/g," ")+" "+f.date+"."+ext,ext,mime:pdf?"application/pdf":"image/jpeg",size:b.size,createdAt:new Date().toISOString(),local:true});return {docId:id};}
+  /* the claude.ai page can be opened by anyone with its link, so photos go into its owner-only database instead of its public file store, small enough for several hundred */
+  if(mode==="db"){const b=await rcBlob(c.img,1100,.6);await db.collection("rcimg").doc(rid).set({d:await blobUrl64(b)});return {pic:true};}
+  return {};
+}
+async function rcSave(){
+  rcRead();const c=RC.cur,f=c&&c.f;if(!c||c.saving)return;
+  if(!f.shop||!(f.total>0)||!isDate(f.date)){toast("Fill in the shop, total and date.");return;}
+  const claims=f.claims.filter(x=>x.r&&x.a>0);if(f.claims.some(x=>x.r&&!(x.a>0))){toast("Enter how much of the total counts for the relief.");return;}
+  if(claims.reduce((a,x)=>a+x.a,0)>f.total+.005){toast("The relief adds up to more than the receipt.");return;}
+  if(!c.id&&c.dupOk!==f.shop+f.total&&listOf("receipts").some(r=>r.date===f.date&&Math.abs(r.total-f.total)<.005&&mkey(r.shop)===mkey(f.shop))){c.dupOk=f.shop+f.total;toast("You already saved a receipt like this. Press Save again to keep both.",null,4500);return;}
+  c.saving=true;const rid=c.id||"rc-"+newId(),old=c.id?S.receipts[c.id]:null,doc=Object.assign({},old||{createdAt:new Date().toISOString()},{shop:f.shop,date:f.date,total:f.total,cat:f.cat,claims,items:f.items,why:f.why||""});
+  if(c.file&&!c.img&&c.prep){try{await c.prep;}catch(e){}}
+  if(c.file&&c.img){try{Object.assign(doc,await rcStore(rid,c,f));}catch(e){toast("The photo couldn't be stored, but the details are saved.",null,4500);}}
+  const made=old&&old.made&&S.tx[old.txId],m=made?null:(old&&old.txId&&S.tx[old.txId])?Object.assign({id:old.txId},S.tx[old.txId]):rcMatch(f,c.id);
+  if(made)save("tx",old.txId,Object.assign({},made,{amount:f.total,merchant:f.shop,date:f.date,cat:f.cat}));
+  else if(m){doc.txId=m.id;doc.made=false;if(!m.cat||(old&&old.cat!==f.cat))save("tx",m.id,Object.assign({},S.tx[m.id],{cat:f.cat,ok:true}));}
+  else if(c.spend!==false){const id="t-"+newId();doc.txId=id;doc.made=true;save("tx",id,{amount:f.total,cur:"RM",dir:"out",merchant:f.shop,acct:"",date:f.date,time:f.date===TODAY?nowHM():"",cat:f.cat,src:"receipt",note:"",at:Date.now(),ok:true,createdAt:new Date().toISOString()});}
+  save("receipts",rid,doc);rcUi.y=Number(f.date.slice(0,4));rcUi.rel="";
+  toast(claims.length?"Saved. "+claims.map(x=>rm2(x.a)+" to "+relName(x.r)+" relief").join(", "):"Receipt saved",null,3500);
+  if(c.id)RC.q=[];rcNext();
+}
+function rcEdit(id){
+  const r=S.receipts[id];if(!r)return;rcDrop();RC.q=[];RC.of=1;const c=RC.cur={step:"form",id,f:{shop:r.shop||"",date:r.date,total:r.total,cat:r.cat,claims:(r.claims||[]).map(x=>Object.assign({},x)),items:r.items||[],why:r.why||""},note:"",has:!!(r.docId&&S.docs[r.docId]||r.pic&&mode==="db")};rcOpen();
+  (async()=>{let b=null;try{
+    if(r.docId&&S.docs[r.docId]&&S.docs[r.docId].ext!=="pdf")b=await docBlob(Object.assign({id:r.docId},S.docs[r.docId]));
+    else if(r.pic&&mode==="db"){const x=await db.collection("rcimg").doc(id).get(),d=x&&typeof x.data==="function"?x.data():x&&(x.data||x),m=/^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(d&&d.d||""));if(m)b=new Blob([Uint8Array.from(atob(m[1]),q=>q.charCodeAt(0))],{type:"image/jpeg"});}
+  }catch(e){}if(b&&RC.cur===c){c.url=URL.createObjectURL(b);rcRead();renderRc();}})();
+}
+function rcDelete(id){
+  const r=S.receipts[id];if(!r)return;const d=r.docId&&S.docs[r.docId],t=r.made&&S.tx[r.txId];
+  const tm=setTimeout(()=>{if(d)discardBlob(Object.assign({id:r.docId},d));if(r.pic&&mode==="db")db.collection("rcimg").doc(id).delete().catch(()=>{});},9000);
+  remove("receipts",id);if(d)remove("docs",r.docId);if(t)remove("tx",r.txId);
+  toast("Receipt deleted"+(t?" with its payment":""),{label:"Undo",fn:()=>{clearTimeout(tm);if(d)save("docs",r.docId,d);if(t)save("tx",r.txId,t);save("receipts",id,r);}},9000);
+}
+/* a bank notification that arrives after its receipt was scanned is the same payment: ask, don't count it twice */
+function rcLate(){
+  if(readOnly)return;const mine=txs().filter(t=>t.src==="receipt");if(!mine.length)return;
+  const hit=txs().filter(t=>t.src==="auto"&&t.dir==="out"&&!t.dup&&!t.rx&&!t.ok&&(!t.cur||t.cur==="RM")&&mine.some(r=>Math.abs(r.amount-t.amount)<.005&&Math.abs(daysBetween(r.date,t.date))<=1&&(t.at||0)>=(r.at||0)));
+  if(hit.length)setTimeout(()=>hit.forEach(t=>{const d=S.tx[t.id];if(d&&!d.rx)save("tx",t.id,Object.assign({},d,{dup:true,rx:true}));}),0);
+}
+function rcAct(a,b){
+  const c=RC.cur;
+  if(a==="x-scan"){if(!noEdit())document.getElementById(b.dataset.v==="cam"?"rcCam":"rcIn").click();}
+  else if(a==="x-rel"){rcUi.rel=rcUi.rel===b.dataset.v?"":b.dataset.v;renderMoney();}
+  else if(a==="x-rcy"){rcUi.y+=Number(b.dataset.n);rcUi.rel="";rcUi.all=false;renderMoney();}
+  else if(a==="x-rcall"){rcUi.all=true;renderMoney();}
+  else if(a==="x-rc")rcEdit(b.dataset.id);
+  else if(!c)return;
+  else if(a==="x-rcskip")rcNext();
+  else if(a==="x-rcman"){if(c.ctl)c.ctl.off=true;c.step="form";renderRc();}
+  else if(a==="x-rcaddc"){rcRead();const left=Math.max(0,c.f.total-c.f.claims.reduce((s,x)=>s+x.a,0));c.f.claims.push({r:"lifestyle",a:Math.round(left*100)/100});renderRc();}
+  else if(a==="x-rcdelc"){rcRead();c.f.claims.splice(Number(b.dataset.n),1);renderRc();}
+  else if(a==="x-rcdel"){if(arm(b,"Press again to delete")){const id=c.id;document.getElementById("capDlg").close();rcDelete(id);}}
+  else if(a==="x-rcopen"){const r=S.receipts[c.id];if(r&&r.docId){document.getElementById("capDlg").close();openDoc(r.docId);}else if(c.url)window.open(c.url,"_blank");}
+}
+function setupImports(){
+  const on=(id,fn)=>{const i=document.getElementById(id);if(i)i.addEventListener("change",()=>{const f=[...i.files];i.value="";if(f.length)fn(f);});};
+  if(!IS_IOS)document.getElementById("stIn").accept=".zip,.csv,.gpx,.tcx";
+  on("rcCam",rcPick);on("rcIn",rcPick);on("stIn",stFiles);
+  const dl=document.getElementById("capDlg"),zone=e=>e.target.closest&&(e.target.closest("#rcCard")||e.target.closest(".st-drop"));
+  dl.addEventListener("close",()=>{RC.q=[];rcDrop();if(ST.ui&&ST.ui.step!=="save")ST.ui=null;});
+  dl.addEventListener("change",e=>{if(RC.cur&&e.target.closest("#rcForm")&&/^(total|date)$/.test(e.target.name)){rcRead();const l=document.getElementById("rcLink");if(l)l.innerHTML=rcLink();}});
+  document.addEventListener("dragover",e=>{const z=zone(e);if(z){e.preventDefault();z.classList.add("over");}});
+  document.addEventListener("dragleave",e=>{const z=zone(e);if(z&&!z.contains(e.relatedTarget))z.classList.remove("over");});
+  document.addEventListener("drop",e=>{const z=zone(e);if(!z)return;e.preventDefault();z.classList.remove("over");const f=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(f.length)(z.id==="rcCard"?rcPick:stFiles)(f);});
+}
+
 /* ---------- goals ---------- */
 const goals=()=>listOf("goals").filter(g=>g.title).sort((a,b)=>String(a.createdAt||"").localeCompare(String(b.createdAt||"")));
 function gStat(g){
@@ -5954,24 +6202,243 @@ function renderGoals(){
 }
 
 /* ---------- fitness ---------- */
-const WTYPES={Gym:"Gym",Run:"Run",Walk:"Walk",Cycling:"Cycling",Swim:"Swim",Badminton:"Badminton",Futsal:"Futsal",Home:"Home workout",Stretch:"Stretching",Other:"Other"};
-const workouts=()=>listOf("workouts").filter(w=>isDate(w.date)).sort((a,b)=>(b.date+(b.time||"")).localeCompare(a.date+(a.time||"")));
+const WTYPES={Gym:"Gym",Run:"Run",Walk:"Walk",Cycling:"Cycling",Swim:"Swim",Badminton:"Badminton",Futsal:"Futsal",Cardio:"Other cardio",Home:"Home workout",Stretch:"Stretching",Other:"Other"};
+const WGRP={Gym:"gym",Home:"gym",Run:"cardio",Walk:"cardio",Cycling:"cardio",Swim:"cardio",Badminton:"cardio",Futsal:"cardio",Cardio:"cardio"};
+const WG=[["gym","Gym","k1"],["cardio","Cardio","k2"],["other","Stretching and other","k3"]];
+const wGrp=w=>WGRP[w.type]||"other";
+const wMin=l=>Math.round(l.reduce((a,w)=>a+(Number(w.mins)||0),0));
+const wkMemo={};
+/* your own entries, plus what Strava sent when it is connected (kept apart, never saved into your data) */
+function workouts(){
+  if(wkMemo.a===S.workouts&&wkMemo.b===ST.list)return wkMemo.v;
+  const out=listOf("workouts").filter(w=>isDate(w.date));
+  ST.list.forEach(a=>{const i=stMatch(out,a);if(i<0)out.push(Object.assign({id:"st-"+a.sid,live:true,state:"done"},a));else{const n=Object.assign({},a),w=out[i];Object.keys(w).forEach(k=>{if(w[k]!==""&&w[k]!=null)n[k]=w[k];});n.state="done";out[i]=n;}});
+  out.sort((a,b)=>(b.date+(b.time||"")).localeCompare(a.date+(a.time||"")));
+  wkMemo.a=S.workouts;wkMemo.b=ST.list;return wkMemo.v=out;
+}
 const weekDays=d=>{const m=addDays(d,-((parse(d).getDay()+6)%7));return Array.from({length:7},(_,i)=>addDays(m,i));};
 const wName=w=>w.title||WTYPES[w.type]||"Workout";
 function weekDots(wk,ws){return '<div class="wdots">'+wk.map(d=>{const l=ws.filter(w=>w.date===d),dn=l.some(w=>w.state==="done"),p=l.length&&!dn;return '<button type="button" class="wd'+(dn?" done":p?" plan":"")+(d===TODAY?" on":"")+'" data-act="x-wday" data-d="'+d+'" aria-label="'+fmtShort(d)+": "+(dn?"workout done":p?"workout planned":"no workout")+'"><span>'+DOW[parse(d).getDay()].slice(0,1)+'</span><i>'+(dn?ic('<path d="M7 12.5l3.3 3.3L17 9"/>',14):"")+'</i></button>';}).join("")+'</div>';}
+
+/* cardio measures. Pace and heart rate are averaged over each week's distance or minutes, not per workout */
+const mmss=m=>{const s=Math.round(m*60);return Math.floor(s/60)+":"+pad(s%60);};
+const paceF=t=>t==="Cycling"?v=>fmtNum(Math.round(v*10)/10)+" km/h":t==="Swim"?v=>mmss(v)+" /100 m":v=>mmss(v)+" /km";
+const wSum=(l,f)=>l.reduce((a,w)=>a+(Number(f(w))||0),0);
+const CM={
+  dist:{l:"Distance",v:l=>{const s=wSum(l,w=>w.dist);return s?Math.round(s*100)/100:null;},f:()=>v=>fmtNum(Math.round(v*10)/10)+" km",ok:l=>l.some(w=>w.dist>0)},
+  time:{l:"Time",v:l=>wMin(l)||null,f:()=>v=>fmtIn(Math.round(v)),ok:l=>l.some(w=>w.mins>0)},
+  pace:{l:"Pace",line:1,v:(l,t)=>{const p=l.filter(w=>w.dist>0&&w.mins>0),d=wSum(p,w=>w.dist),m=wSum(p,w=>w.mins);return !d||!m?null:t==="Cycling"?d/(m/60):t==="Swim"?m/d/10:m/d;},f:paceF,ok:l=>l.some(w=>w.dist>0&&w.mins>0)},
+  hr:{l:"Heart rate",line:1,v:l=>{const p=l.filter(w=>w.hr>0),m=wSum(p,w=>w.mins||1);return m?Math.round(wSum(p,w=>w.hr*(w.mins||1))/m):null;},f:()=>v=>Math.round(v)+" bpm",ok:l=>l.some(w=>w.hr>0)}
+};
+const fitUi={m:"mins",t:"",c:"dist"};
+const segBtns=(act,cur,l,label)=>'<div class="segt" role="group" aria-label="'+label+'">'+l.map(([k,t])=>'<button type="button" data-act="'+act+'" data-v="'+k+'" aria-pressed="'+(cur===k)+'">'+t+'</button>').join("")+'</div>';
 function renderFitness(){
-  const el=document.getElementById("viewFitness"),ws=workouts(),wk=weekDays(TODAY),f=pref("fitness"),tgt=Number(f.target)||4,done=ws.filter(w=>w.state==="done"),inW=(k,l)=>l.filter(w=>k.includes(w.date)),tw=inW(wk,done),mins=l=>l.reduce((a,w)=>a+(Number(w.mins)||0),0);
-  const wks=Array.from({length:12},(_,i)=>weekDays(addDays(wk[0],(i-11)*7))),mv=wks.map(k=>mins(inW(k,done))),cnt=wks.map(k=>new Set(inW(k,done).map(w=>w.id)).size);
+  const el=document.getElementById("viewFitness"),ws=workouts(),wk=weekDays(TODAY),f=pref("fitness"),tgt=Number(f.target)||4,done=ws.filter(w=>w.state==="done");
+  const wks=Array.from({length:12},(_,i)=>weekDays(addDays(wk[0],(i-11)*7))),at={};wks.forEach((k,i)=>k.forEach(d=>{at[d]=i;}));
+  const by=wks.map(()=>[]);done.forEach(w=>{const i=at[w.date];if(i!=null)by[i].push(w);});
+  const tw=by[11],grp=(l,g)=>l.filter(w=>wGrp(w)===g),cnt=by.map(l=>l.length);
   let streak=0;for(let i=11;i>=0;i--){if(cnt[i]>=tgt)streak++;else if(i<11)break;}
   const plan=ws.filter(w=>w.state!=="done"&&w.date>=addDays(TODAY,-3)).reverse().slice(0,6),wt=(f.weight||[]).slice().sort((a,b)=>a.d.localeCompare(b.d)),lw=wt[wt.length-1];
-  const row=w=>'<div class="wo-r"><button type="button" class="wo-c'+(w.state==="done"?" done":"")+'" data-act="x-wdone" data-id="'+w.id+'" aria-pressed="'+(w.state==="done")+'" aria-label="Mark '+esc(wName(w))+' done">'+ic('<path d="M7 12.5l3.3 3.3L17 9"/>',14)+'</button><button type="button" class="wo-t" data-act="edit" data-kind="workout" data-id="'+w.id+'"><b>'+esc(wName(w))+'</b><small>'+esc([fmtShort(w.date),w.time,w.mins?w.mins+" min":"",w.dist?fmtNum(w.dist)+" km":"",w.notes].filter(Boolean).join(" · "))+'</small></button></div>';
+  const row=w=>'<div class="wo-r">'+(w.live?'<span class="wo-c done" aria-hidden="true">'+ic('<path d="M7 12.5l3.3 3.3L17 9"/>',14)+'</span>':'<button type="button" class="wo-c'+(w.state==="done"?" done":"")+'" data-act="x-wdone" data-id="'+esc(w.id)+'" aria-pressed="'+(w.state==="done")+'" aria-label="Mark '+esc(wName(w))+' done">'+ic('<path d="M7 12.5l3.3 3.3L17 9"/>',14)+'</button>')+'<button type="button" class="wo-t" data-act="edit" data-kind="workout" data-id="'+esc(w.id)+'"><b>'+esc(wName(w))+'</b><small>'+esc([fmtShort(w.date),w.time,w.mins?fmtIn(Math.round(w.mins)):"",w.dist?fmtNum(w.dist)+" km":"",w.hr?Math.round(w.hr)+" bpm":"",w.notes].filter(Boolean).join(" · "))+'</small></button>'+(stUrl(w)?'<a class="st-l" href="'+stUrl(w)+'" target="_blank" rel="noopener">View on Strava</a>':"")+'</div>';
+  const used=WG.filter(([g])=>g!=="other"||by.some(l=>grp(l,g).length)),byC=fitUi.m==="n",val=l=>byC?l.length:wMin(l),fv=v=>byC?pl(v,"workout"):fmtIn(v);
+  const card=by.map(l=>grp(l,"cardio")),flat=card.flat(),ct={};flat.forEach(w=>{ct[w.type]=(ct[w.type]||0)+1;});
+  const types=Object.keys(ct).sort((a,b)=>ct[b]-ct[a]),ty=types.includes(fitUi.t)?fitUi.t:types[0]||"",mine=card.map(l=>l.filter(w=>w.type===ty)),ms=Object.keys(CM).filter(k=>CM[k].ok(mine.flat())),mt=ms.includes(fitUi.c)?fitUi.c:ms[0]||"",M=CM[mt],cf=M&&M.f(ty),cv=M?mine.map(l=>l.length?M.v(l,ty):null):[];
+  const g=wMin(grp(tw,"gym")),c=wMin(grp(tw,"cardio")),lwk=wMin(by[10]);
   el.innerHTML='<div class="pg-h"><div><h1>Fitness</h1><p class="muted">'+(streak?pl(streak,"week")+" in a row at your target":"Log a workout or plan the next one")+'</p></div><div class="rowb"><button class="btn small" type="button" data-act="x-wplan">Plan a workout</button><button class="btn small primary" type="button" data-act="x-add" data-kind="workout">+ Workout</button></div></div>'+
     '<div class="figs"><div class="card wide"><span>This week</span><b>'+tw.length+' <em>of '+tgt+' workouts</em></b>'+weekDots(wk,ws)+'<div class="rowb"><small>Weekly target</small><button class="icon-btn" type="button" data-act="x-wtgt" data-n="-1" aria-label="Lower target">−</button><b class="mono" style="font-size:14px">'+tgt+'</b><button class="icon-btn" type="button" data-act="x-wtgt" data-n="1" aria-label="Raise target">+</button></div></div>'+
-      '<div class="card"><span>Active time this week</span><b>'+fmtIn(mins(tw))+'</b><small>'+(mv[10]?fmtIn(mv[10])+" last week":"Nothing logged last week")+'</small></div><div class="card"><span>Body weight</span><b>'+(lw?fmtNum(lw.kg)+' <em>kg</em>':"—")+'</b><form class="inl" data-sf="weight"><input class="field" id="wtIn" name="kg" type="number" step="0.1" min="20" max="400" inputmode="decimal" placeholder="Today, kg" aria-label="Weight today in kg" required><button class="btn small" type="submit">Log</button></form></div></div>'+
-    '<div class="mo-g"><div class="col"><section class="card"><div class="card-head"><div><h2>Active minutes per week</h2><div class="muted cap">Last 12 weeks</div></div></div>'+(done.length?'<div id="vzFit"></div>':'<p class="empty">Finish a workout and your weeks show up here.</p>')+'</section>'+(wt.length>1?'<section class="card"><div class="card-head"><h2>Weight</h2></div><div id="vzWt"></div></section>':"")+'</div>'+
-    '<div class="col"><section class="card"><div class="card-head"><h2>Planned</h2></div>'+(plan.length?plan.map(row).join(""):'<p class="empty">No workouts planned. Planned ones also show on your Year page.</p>')+'</section><section class="card"><div class="card-head"><h2>Recent</h2></div>'+(done.length?done.slice(0,8).map(row).join(""):'<p class="empty">Nothing logged yet.</p>')+'</section></div></div>';
-  if(done.length)vzBars("vzFit",{vals:mv,on:11,x:i=>shortDate(wks[i][0]),xl:i=>shortDate(wks[i][0])+" to "+shortDate(wks[i][6])+" · "+pl(cnt[i],"workout"),fmt:v=>v+" min",label:"Active minutes per week"});
+      '<div class="card"><span>Active time this week</span><b>'+fmtIn(wMin(tw))+'</b><small>'+(g||c?"Gym "+fmtIn(g)+", cardio "+fmtIn(c)+"<br>":"")+(lwk?fmtIn(lwk)+" last week":"Nothing logged last week")+'</small></div><div class="card"><span>Body weight</span><b>'+(lw?fmtNum(lw.kg)+' <em>kg</em>':"—")+'</b><form class="inl" data-sf="weight"><input class="field" id="wtIn" name="kg" type="number" step="0.1" min="20" max="400" inputmode="decimal" placeholder="Today, kg" aria-label="Weight today in kg" required><button class="btn small" type="submit">Log</button></form></div></div>'+
+    '<div class="mo-g"><div class="col"><section class="card"><div class="card-head"><div><h2>Gym and cardio each week</h2><div class="muted cap">Last 12 weeks</div></div>'+segBtns("x-fitm",fitUi.m,[["mins","Time"],["n","Workouts"]],"Measure")+'</div>'+
+        (done.length?'<div id="vzFit"></div><div class="vz-k sq">'+used.map(([k,l,col])=>'<span><i style="background:var(--'+col+')"></i>'+l+' <b>'+fv(val(grp(tw,k)))+'</b> this week</span>').join("")+'</div>':'<p class="empty">Finish a workout or import from Strava, and your weeks show up here.</p>')+'</section>'+
+      '<section class="card"><div class="card-head"><div><h2>Cardio fitness</h2><div class="muted cap">'+(M?(cv[11]!=null?esc(cf(cv[11]))+" this week":"No "+esc((WTYPES[ty]||"cardio").toLowerCase())+" yet this week")+(cv[10]!=null?", "+esc(cf(cv[10]))+" last week":""):"Distance, pace and heart rate by week")+'</div></div>'+(ms.length>1?segBtns("x-fitc",mt,ms.map(k=>[k,k==="pace"&&ty==="Cycling"?"Speed":CM[k].l]),"Cardio measure"):"")+'</div>'+
+        (types.length>1?'<div class="filters ct-f">'+types.map(t=>'<button type="button" class="fchip" data-act="x-fitt" data-v="'+esc(t)+'" aria-pressed="'+(t===ty)+'">'+esc(WTYPES[t])+'</button>').join("")+'</div>':"")+
+        (M?'<div id="vzCar"></div>'+(M.line?'<p class="muted cap vz-n">'+(mt==="hr"?"Average over each week. A lower heart rate at the same pace usually means you're getting fitter.":ty==="Cycling"?"Average over each week. Higher is faster.":"Average over each week. Lower is faster.")+'</p>':""):'<p class="empty">Runs, rides, walks, swims, badminton and futsal count as cardio. Log one or import from Strava.</p>')+'</section>'+
+      (wt.length>1?'<section class="card"><div class="card-head"><h2>Weight</h2></div><div id="vzWt"></div></section>':"")+'</div>'+
+    '<div class="col">'+stCard()+'<section class="card"><div class="card-head"><h2>Planned</h2></div>'+(plan.length?plan.map(row).join(""):'<p class="empty">No workouts planned. Planned ones also show on your Year page.</p>')+'</section><section class="card"><div class="card-head"><h2>Recent</h2></div>'+(done.length?done.slice(0,8).map(row).join(""):'<p class="empty">Nothing logged yet.</p>')+'</section></div></div>';
+  const wx=i=>shortDate(wks[i][0]),wl=i=>shortDate(wks[i][0])+" to "+shortDate(wks[i][6]);
+  if(done.length){
+    const ser=used.map(([k,l,col])=>({name:l,col,vals:by.map(b=>val(grp(b,k)))})),big=!byC&&Math.max(...wks.map((_,i)=>ser.reduce((a,s)=>a+s.vals[i],0)))>240;
+    if(big)ser.forEach(s=>{s.vals=s.vals.map(v=>v/60);});
+    vzStack("vzFit",{series:ser,x:wx,xl:wl,axis:byC?fmtNum:big?v=>fmtNum(v)+"h":v=>fmtNum(v),fmt:v=>byC?pl(v,"workout"):fmtIn(Math.round(big?v*60:v)),label:"Gym and cardio per week, last 12 weeks. This week: "+used.map(([k,l])=>l+" "+fv(val(grp(tw,k)))).join(", ")});
+  }
+  if(M){const nm=WTYPES[ty]+", "+M.l.toLowerCase()+" per week";
+    if(M.line){const v=cv.filter(x=>x!=null),lo=Math.min(...v),hi=Math.max(...v),padv=Math.max((hi-lo)*.25,mt==="hr"?4:ty==="Cycling"?1:.2),mn=Math.max(0,mt==="hr"?Math.floor((lo-padv)/5)*5:Math.floor((lo-padv)*2)/2);
+      vzLine("vzCar",{h:200,n:12,l:mt==="pace"&&ty!=="Cycling"?44:36,min:mn,dots:true,series:[{name:M.l,main:true,vals:cv}],x:wx,tx:wl,axis:mt==="pace"&&ty!=="Cycling"?mmss:fmtNum,fmt:cf,label:nm});}
+    else vzBars("vzCar",{h:200,vals:cv.map(v=>v||0),on:11,x:wx,xl:i=>wl(i)+(mine[i].length?" · "+pl(mine[i].length,"workout"):""),axis:mt==="time"?v=>fmtNum(v):fmtNum,fmt:cf,name:"",label:nm});
+  }
   if(wt.length>1){const v=wt.slice(-30),lo=Math.min(...v.map(x=>x.kg));vzLine("vzWt",{h:180,n:v.length,min:Math.max(0,Math.floor(lo-2)),series:[{name:"Weight",main:true,vals:v.map(x=>x.kg)}],x:i=>shortDate(v[i].d),fmt:x=>fmtNum(x)+" kg",label:"Body weight"});}
+}
+
+/* ---------- Strava ----------
+   Two ways in. Files: Strava's own export (zip or activities.csv) and single GPX or TCX files are read on this device and
+   saved as your workouts. Connected: activities come through dash-io's server when you open the app, stay in this
+   browser for at most 7 days (Strava's rule for apps) and are never saved to your account or shown to the AI. */
+const ST={list:[],at:0,on:false,ready:false,name:"",err:"",busy:false,chk:0,ui:null};
+const stUrl=w=>/^\d{4,20}$/.test(String(w.sid||""))?"https://www.strava.com/activities/"+w.sid:"";
+const STM=[[/run/,"Run"],[/walk|hike|snowshoe/,"Walk"],[/swim/,"Swim"],[/badminton/,"Badminton"],[/soccer|football|futsal/,"Futsal"],[/ride|cycl|biking|velomobile/,"Cycling"],[/yoga|pilates|stretch/,"Stretch"],[/highintensity|hiit/,"Cardio"],[/weight|crossfit|workout|strength/,"Gym"],[/golf|sail|other|^$/,"Other"]];
+const stType=t=>{const k=String(t||"").toLowerCase().replace(/[^a-z]/g,"");return (STM.find(x=>x[0].test(k))||[0,"Cardio"])[1];};
+const r1=n=>Math.round((Number(n)||0)*10)/10,r2=n=>Math.round((Number(n)||0)*100)/100;
+/* is this activity already in the list? By Strava id, or a planned or hand-logged workout of the same type that day */
+function stMatch(list,a){
+  if(a.sid){const i=list.findIndex(w=>w.sid===a.sid);if(i>=0)return i;}
+  const mm=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5));
+  return list.findIndex(w=>{
+    if(w.date!==a.date||w.type!==a.type||(w.sid&&a.sid))return false;
+    if(w.at&&a.at)return Math.abs(w.at-a.at)<120000;
+    if(w.sid||w.live||w.src==="gps")return !!(w.time&&a.time&&Math.abs(mm(w.time)-mm(a.time))<3);
+    if(w.state!=="done")return true;
+    const near=!w.mins||!a.mins||Math.abs(w.mins-a.mins)<=Math.max(10,a.mins*.2);
+    return near&&(!w.time||!a.time||Math.abs(mm(w.time)-mm(a.time))<=120);
+  });
+}
+function stSave(){lsSet("dashio.strava",ST.on?JSON.stringify({at:ST.at,name:ST.name,u:ACC.user&&ACC.user.id,list:ST.list}):null);}
+function stBoot(){try{const o=JSON.parse(lsGet("dashio.strava")||"null");if(o&&syncOn()&&o.u===(ACC.user&&ACC.user.id)){ST.on=true;ST.name=o.name||"";if(Date.now()-o.at<7*864e5){ST.at=o.at;ST.list=Array.isArray(o.list)?o.list:[];}else lsSet("dashio.strava",null);}}catch(e){}}
+function stClear(){ST.list=[];ST.at=0;ST.on=false;ST.ready=false;ST.name="";ST.err="";ST.chk=0;lsSet("dashio.strava",null);}
+async function stLoad(force){
+  if(!syncOn()||ST.busy||!navigator.onLine||(!force&&Date.now()-ST.chk<(ST.on?9e5:6e4)))return;
+  ST.busy=true;ST.chk=Date.now();const was=ST.on;
+  try{
+    const s=await api("GET","/strava/status");ST.ready=!!s.ready;ST.on=!!s.connected;ST.name=s.name||"";ST.err="";
+    if(ST.on){
+      const j=await api("GET","/strava/activities?after="+Math.floor(parse(addDays(TODAY,-370)).getTime()/1000));
+      ST.list=(j.items||[]).filter(a=>isDate(String(a.start).slice(0,10))).map(a=>({sid:String(a.id),type:stType(a.type),title:String(a.name||""),date:a.start.slice(0,10),time:a.start.slice(11,16),mins:r1(a.mins),dist:r2(a.km),hr:Number(a.hr)||0,elev:Number(a.elev)||0}));
+      ST.at=Date.now();if(!was)toast("Strava is connected. "+pl(ST.list.length,"activity").replace("activitys","activities")+" loaded",null,4000);
+    }else ST.list=[];
+    stSave();
+  }catch(e){const c=e&&e.code;if(c==="strava_again")ST.err="Strava signed dash-io out. Connect it again.";else if(c==="strava_busy")ST.err="Strava asked to slow down. dash-io tries again later.";else if(c!=="signed_out")ST.err="Couldn't reach Strava just now.";}
+  ST.busy=false;if(["fitness","desk","year","month"].includes(view))renderSup();if(ST.ui&&!ST.ui.step)renderSt();
+}
+const acts=n=>n+(n===1?" activity":" activities");
+function stCard(){
+  const mine=listOf("workouts").filter(w=>w.src==="strava"||w.src==="gps"),last=mine.reduce((a,w)=>w.date>a?w.date:a,"");
+  const txt=ST.on?(ST.err||("Connected"+(ST.name?" as "+esc(ST.name):"")+(ST.at?" · updated "+ago(new Date(ST.at).toISOString()):""))):mine.length?acts(mine.length)+" imported, latest "+shortDate(last):"Bring in your runs, rides and gym sessions";
+  return '<section class="card st-c"><div class="card-head"><div><h2>Strava</h2><div class="muted cap">'+txt+'</div></div></div><div class="rowb">'+(ST.on&&!ST.err?'<button class="btn small" type="button" data-act="x-stsync"'+(ST.busy?" disabled":"")+'>Update now</button><button class="btn small ghost" type="button" data-act="x-strava">Manage</button>':'<button class="btn small'+(mine.length?"":" primary")+'" type="button" data-act="x-strava">'+(ST.on?"Connect again":mine.length?"Import newer activities":"Import from Strava")+'</button>')+'</div></section>';
+}
+/* CSV, zip, GPX and TCX readers */
+function csvRows(t){
+  const out=[];let row=[],c="",q=false;t=String(t).replace(/^\uFEFF/,"");
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++;}else q=false;}else c+=ch;}
+    else if(ch==='"')q=true;else if(ch===","){row.push(c);c="";}
+    else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;row.push(c);c="";if(row.length>1||row[0])out.push(row);row=[];}
+    else c+=ch;}
+  if(c||row.length){row.push(c);out.push(row);}
+  return out;
+}
+function stCsv(text){
+  const rows=csvRows(text),h=(rows.shift()||[]).map(x=>x.trim().toLowerCase()),all=n=>h.map((x,i)=>x===n?i:-1).filter(i=>i>=0),one=n=>all(n)[0],id=one("activity id"),dt=one("activity date"),ty=one("activity type");
+  if(id==null||dt==null||ty==null)throw {msg:"This isn't Strava's activities.csv, or it was exported in another language. Set Strava to English, export again, then choose the new file."};
+  const nm=one("activity name"),mv=one("moving time"),el=one("elapsed time"),ds=all("distance"),hr=one("average heart rate"),ev=one("elevation gain"),n=v=>{const x=Number(String(v==null?"":v).replace(/,(?=\d{3}\b)/g,"").replace(",","."));return isFinite(x)?x:0;};
+  return rows.map(r=>{
+    const raw=String(r[dt]||"").trim(),d=new Date(/^\d{4}-\d\d-\d\d/.test(raw)?raw.replace(" ","T")+(/Z|[+-]\d\d:?\d\d$/.test(raw)?"":"Z"):raw+" UTC");if(isNaN(d)||!/^\d+$/.test(r[id]||""))return null;
+    const secs=n(r[mv])||n(r[el]);let km=ds.length>1?n(r[ds[ds.length-1]])/1000:n(r[ds[0]]);if(secs&&km/(secs/3600)>150)km/=1000;
+    return {sid:r[id],at:d.getTime(),type:stType(r[ty]),title:String(r[nm]||"").slice(0,120),date:ymd(d),time:pad(d.getHours())+":"+pad(d.getMinutes()),mins:r1(secs/60),dist:r2(km),hr:Math.round(n(r[hr])),elev:Math.round(n(r[ev]))};
+  }).filter(Boolean);
+}
+/* reads one file out of a zip without loading the rest, because a full Strava export can be very large */
+async function zipText(file,re){
+  const u=async(a,b)=>new DataView(await file.slice(a,b).arrayBuffer()),from=Math.max(0,file.size-65557),t=await u(from,file.size);let e=-1;
+  for(let i=t.byteLength-22;i>=0;i--)if(t.getUint32(i,true)===0x06054b50){e=i;break;}
+  if(e<0)throw {msg:"This zip file is incomplete. Download it again."};
+  const size=t.getUint32(e+12,true),off=t.getUint32(e+16,true);if(off===0xffffffff)throw {msg:"This zip is too big to read here. Unzip it and choose activities.csv."};
+  const cd=await u(off,off+size),td=new TextDecoder();
+  for(let p=0;p+46<=cd.byteLength&&cd.getUint32(p,true)===0x02014b50;){
+    const nl=cd.getUint16(p+28,true),name=td.decode(new Uint8Array(cd.buffer,p+46,nl));
+    if(re.test(name)){
+      const m=cd.getUint16(p+10,true),cs=cd.getUint32(p+20,true),lo=cd.getUint32(p+42,true),lh=await u(lo,lo+30),st=lo+30+lh.getUint16(26,true)+lh.getUint16(28,true),b=file.slice(st,st+cs);
+      if(m===0)return b.text();if(m!==8||typeof DecompressionStream==="undefined")throw {msg:"This zip can't be opened here. Unzip it and choose activities.csv."};
+      return new Response(b.stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+    }
+    p+=46+nl+cd.getUint16(p+30,true)+cd.getUint16(p+32,true);
+  }
+  throw {msg:"There's no activities.csv in this zip. Choose the file Strava emailed you."};
+}
+function stTrack(text){
+  const x=new DOMParser().parseFromString(text,"text/xml"),tag=(n,l)=>[...n.getElementsByTagNameNS("*",l)],tx=(n,l)=>{const e=tag(n,l)[0];return e?e.textContent.trim():"";};
+  const mk=(start,type,title,secs,m,hr,elev)=>{const d=new Date(start);if(isNaN(d))return null;return {at:d.getTime(),type:stType(type),title:title.slice(0,120),date:ymd(d),time:pad(d.getHours())+":"+pad(d.getMinutes()),mins:r1(secs/60),dist:r2(m/1000),hr:Math.round(hr)||0,elev:Math.round(elev)||0};};
+  const tcx=tag(x,"Activity");
+  if(tcx.length)return tcx.map(a=>{let s=0,m=0,h=0,hs=0;tag(a,"Lap").forEach(l=>{const t=Number(tx(l,"TotalTimeSeconds"))||0,b=tag(l,"AverageHeartRateBpm")[0],v=b?Number(tx(b,"Value")):0;s+=t;const dm=[...l.children].find(c=>c.localName==="DistanceMeters");m+=Number(dm&&dm.textContent)||0;if(v){h+=v*t;hs+=t;}});return mk(tx(a,"Id"),a.getAttribute("Sport")||"","",s,m,hs?h/hs:0,0);}).filter(Boolean);
+  return tag(x,"trk").map(k=>{
+    const ps=tag(k,"trkpt").map(p=>({a:Number(p.getAttribute("lat")),o:Number(p.getAttribute("lon")),e:Number(tx(p,"ele")),t:Date.parse(tx(p,"time")),h:Number(tx(p,"hr"))||0})).filter(p=>!isNaN(p.t));if(!ps.length)return null;
+    let m=0,s=0,up=0,ref=ps[0].e,h=0,hn=0;const R=Math.PI/180;
+    ps.forEach((p,i)=>{if(p.h){h+=p.h;hn++;}if(!i)return;const q=ps[i-1],y=(p.a-q.a)*R,z=(p.o-q.o)*R*Math.cos((p.a+q.a)/2*R),d=Math.sqrt(y*y+z*z)*6371000,dt=(p.t-q.t)/1000;m+=d;if(dt>0&&(dt<15||d/dt>.5))s+=dt;if(p.e-ref>3){up+=p.e-ref;ref=p.e;}else if(ref-p.e>3)ref=p.e;});
+    return mk(ps[0].t,tx(k,"type"),tx(k,"name"),s,m,hn?h/hn:0,up);
+  }).filter(Boolean);
+}
+async function stFiles(files){
+  if(noEdit())return;ST.ui={step:"read"};renderSt();
+  try{
+    let list=[];
+    for(const f of files){const n=String(f.name||"").toLowerCase();
+      if(n.endsWith(".zip"))list=list.concat(stCsv(await zipText(f,/(^|[\\/])activities\.csv$/i)));
+      else if(n.endsWith(".csv"))list=list.concat(stCsv(await f.text()));
+      else if(/\.(gpx|tcx)$/.test(n))list=list.concat(stTrack(await f.text()));
+      else throw {msg:/\.(fit|gz)$/.test(n)?"FIT files can't be read here. On the activity's page in Strava choose Export GPX, or use the full export.":"Choose the zip from Strava, activities.csv, or a GPX or TCX file."};
+    }
+    if(!list.length)throw {msg:"No activities were found in that file."};
+    list.sort((a,b)=>b.at-a.at);ST.ui={step:"found",list,span:list.some(a=>a.date<addDays(TODAY,-365))?"12":"all"};
+  }catch(e){ST.ui={step:"",err:(e&&e.msg)||"That file couldn't be read. Try downloading it again."};}
+  renderSt();
+}
+function stPlan(){
+  const u=ST.ui,from=u.span==="12"?addDays(TODAY,-365):u.span==="yr"?TODAY.slice(0,4)+"-01-01":"",pool=listOf("workouts").filter(w=>isDate(w.date)),add=[],join=[];let same=0,n=0;
+  u.list.forEach(a=>{
+    if(a.date<from)return;n++;const i=stMatch(pool,a),w=i>=0?pool[i]:null;
+    if(w&&w.state==="done"&&(w.sid||(w.src==="gps"&&!a.sid))){same++;return;}
+    const base={type:a.type,title:a.title,date:a.date,time:a.time,mins:a.mins,dist:a.dist||"",hr:a.hr,elev:a.elev,at:a.at,state:"done",src:a.sid?"strava":"gps"};if(a.sid)base.sid=a.sid;
+    if(w){const d=Object.assign({},S.workouts[w.id]);Object.keys(base).forEach(k=>{if(d[k]===""||d[k]==null||k==="state"||k==="src"||(w.state!=="done"&&["mins","dist","time"].includes(k)&&base[k]))d[k]=base[k];});join.push([w.id,d]);pool[i]=Object.assign({id:w.id},d);}
+    else{const id=a.sid?"s-"+a.sid:"g-"+a.at;add.push([id,Object.assign(base,{notes:"",createdAt:new Date().toISOString()})]);pool.push(Object.assign({id},base));}
+  });
+  return {add,join,same,n};
+}
+/* many documents at once: one redraw, writes in small groups */
+async function saveMany(c,rows,tick){
+  const m=Object.assign({},S[c]),now=Date.now();rows.forEach(([id,d])=>{if(d==null)delete m[id];else{d._u=now;m[id]=d;}});S[c]=m;render();
+  if(typeof calQueue==="function"){calQueue();pushQueue();}rows.forEach(([id,d])=>syncNote(c,id,d));
+  if(mode!=="db"){saveLocal();return true;}
+  for(let i=0;i<rows.length;i+=10){
+    try{await Promise.all(rows.slice(i,i+10).map(([id,d])=>enqueue(c+"/"+id,()=>d==null?db.collection(c).doc(id).delete():db.collection(c).doc(id).set(d))));}catch(e){onWriteError(e);return false;}
+    if(tick)tick(Math.min(rows.length,i+10));
+  }
+  return true;
+}
+async function stImport(){
+  const p=stPlan(),rows=p.add.concat(p.join);if(!rows.length||noEdit())return;
+  const old=rows.map(([id])=>[id,S.workouts[id]?Object.assign({},S.workouts[id]):null]);ST.ui={step:"save",n:0,of:rows.length};renderSt();
+  const ok=await saveMany("workouts",rows,n=>{ST.ui.n=n;renderSt();});
+  ST.ui=null;document.getElementById("capDlg").close();if(ok)toast(acts(rows.length)+" imported",{label:"Undo",fn:()=>saveMany("workouts",old)},8000);
+}
+function openStrava(){if(noEdit())return;cap.open=false;ST.ui={step:""};renderSt();const d=document.getElementById("capDlg");try{if(!d.open)d.showModal();}catch(e){d.setAttribute("open","");}stLoad(!ST.ready);}
+function renderSt(){
+  const el=document.getElementById("capBody"),u=ST.ui;if(!el||!u)return;
+  let h='<div class="card-head"><h3>Strava</h3><button class="icon-btn" type="button" data-act="x-close" aria-label="Close">'+ic(IC.x,16)+'</button></div>';
+  if(u.step==="read")h+='<div class="cap-s"><span class="reading"><i></i><i></i><i></i></span><span>Reading your activities…</span></div>';
+  else if(u.step==="save")h+='<div class="cap-s"><span class="reading"><i></i><i></i><i></i></span><span>Saving '+u.n+' of '+u.of+'. Keep this open.</span></div>';
+  else if(u.step==="found"){
+    const p=stPlan(),t={};u.list.forEach(a=>{const f=u.span==="12"?addDays(TODAY,-365):u.span==="yr"?TODAY.slice(0,4)+"-01-01":"";if(a.date>=f)t[a.type]=(t[a.type]||0)+1;});const n=p.add.length+p.join.length,f=u.list[u.list.length-1],l=u.list[0],dy=a=>shortDate(a.date)+" "+a.date.slice(0,4);
+    h+='<p class="muted" style="margin:0">'+acts(u.list.length)+' in this file, '+(f.date===l.date?dy(l):dy(f)+" to "+dy(l))+'.</p>'+
+      '<div class="modes-seg tri" role="group" aria-label="How far back">'+[["12","Last 12 months"],["yr","This year"],["all","Everything"]].map(([k,x])=>'<button type="button" data-act="x-stspan" data-v="'+k+'" aria-pressed="'+(u.span===k)+'">'+x+'</button>').join("")+'</div>'+
+      '<div class="mini-l">'+Object.entries(t).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div><span>'+esc(WTYPES[k])+'<small class="muted"> · '+(WG.find(g=>g[0]===(WGRP[k]||"other"))[1])+'</small></span><b>'+v+'</b></div>').join("")+'</div>'+
+      '<p class="muted cap" style="margin:0">'+[p.join.length?(p.join.length===1?"1 matches a workout":p.join.length+" match workouts")+" you already logged or planned, so "+(p.join.length===1?"it is":"they are")+" filled in instead of added twice.":"",p.same?acts(p.same)+" already here.":""].filter(Boolean).join(" ")+'</p>'+
+      '<div class="dlg-foot"><button class="btn" type="button" data-act="x-stback">Back</button><button class="btn primary" type="button" data-act="x-stgo"'+(n?"":" disabled")+'>'+(n?"Import "+acts(n):"Nothing new to import")+'</button></div>';
+  }else{
+    if(ST.on)h+='<div class="cap-s'+(ST.err?"":" ok")+'"><i></i><span>'+(ST.err||"Connected"+(ST.name?" as "+esc(ST.name):"")+". New activities show up when you open dash-io.")+'</span></div>'+(ST.err?'<button class="st-btn" type="button" data-act="x-stcon">Connect with Strava</button>':"")+'<p class="muted cap" style="margin:0">Strava only lets apps hold its data for 7 days, so connected activities are fetched fresh and aren\'t part of your backup or the claude.ai copy. To keep them for good, import the file below as well.</p><button class="btn small ghost" type="button" data-act="x-stoff">Disconnect Strava</button>';
+    else if(ST.ready)h+='<p class="muted" style="margin:0">Connect once and new activities show up by themselves.</p><button class="st-btn" type="button" data-act="x-stcon">Connect with Strava</button>';
+    h+=(u.err?'<div class="note">'+esc(u.err)+'</div>':"")+'<div class="lbl">Import from a file</div>'+
+      '<ol class="stp"><li>On <b>strava.com</b> (the website, not the app), open <b>Settings</b>, then <b>My Account</b>.</li><li>Under Download your account press <b>Get Started</b>, then <b>Request download</b>.</li><li>Strava emails you a link, which can take a few hours. Download the zip and choose it here.</li></ol>'+
+      '<div class="drop fdrop st-drop" data-act="x-stpick" role="button" tabindex="0"><span><b>Choose the Strava file</b><br><span class="muted">The zip, activities.csv, or GPX and TCX files of single activities</span></span></div>'+
+      '<p class="muted cap" style="margin:0">The file is read on this device. Only the type, name, time, distance, heart rate and climb of each activity are kept, not your routes.'+(ST.on||ST.ready?"":" Import again any time: activities you already have are skipped.")+'</p>';
+  }
+  el.innerHTML=h;
+}
+async function stAct(a,b){
+  if(a==="x-strava")openStrava();
+  else if(a==="x-stsync"){b.disabled=true;await stLoad(true);if(!ST.err)toast("Strava is up to date");}
+  else if(a==="x-stpick")document.getElementById("stIn").click();
+  else if(a==="x-stspan"){ST.ui.span=b.dataset.v;renderSt();}
+  else if(a==="x-stback"){ST.ui={step:""};renderSt();}
+  else if(a==="x-stgo")stImport();
+  else if(a==="x-stcon"){b.disabled=true;try{const j=await api("GET","/strava/start");ST.chk=0;location.href=j.url;}catch(e){b.disabled=false;toast("Couldn't reach dash-io. Check your connection.");}}
+  else if(a==="x-stoff"){if(!arm(b,"Press again to disconnect"))return;try{await api("POST","/strava/disconnect",{});const r=ST.ready;stClear();ST.ready=r;ST.chk=Date.now();renderSt();renderSup();toast("Strava is disconnected");}catch(e){toast("Couldn't disconnect. Try again when you're online.");}}
 }
 
 /* ---------- travel ---------- */
@@ -6082,6 +6549,7 @@ document.addEventListener("submit",e=>{
   else if(k==="weight"){const n=Number(g("kg"));if(!(n>=20))return;clear("wtIn");setPref("fitness",{weight:(pref("fitness").weight||[]).filter(x=>x.d!==TODAY).concat([{d:TODAY,kg:n}])});toast("Weight logged");}
   else if(k==="timer"){setPref("timer",{at:Date.now(),what:g("w"),area:visibleAreas().includes(ui.wkA)?ui.wkA:"work"});}
   else if(k==="paste"){if(addPasted(g("text"))){const d=document.getElementById("capDlg");if(d.open)d.close();}}
+  else if(k==="receipt")rcSave();
   else if(k==="cat-new"){makeCat(g("name"),catUi.color);catUi.color=nextCatColor();renderCats();}
   else if(k==="cat-edit"){save("cats",id,Object.assign({},S.cats[id],{name:g("name").slice(0,30),color:catUi.color}));catUi.edit=null;catUi.color=nextCatColor();renderCats();}
   else if(k==="budget"){const b={},fd=new FormData(f);for(const [n,v] of fd)if(n.startsWith("b_")&&Number(v)>0)b[n.slice(2)]=Number(v);const c=(pref("money").cats||[]).slice();if(g("newcat"))c.push({id:"m-"+newId(),name:g("newcat").slice(0,30)});setPref("money",{budget:Number(g("total"))||0,budgets:b,cats:c});document.getElementById("capDlg").close();toast("Budget saved");}
@@ -6096,6 +6564,11 @@ function supAct(a,b,e){
   if(a==="x-addmenu"){openAdd(b);return;}
   if(a==="x-me"){openMe(b);return;}
   if(a==="x-search"){openSearch();return;}
+  if(a.startsWith("x-st")&&/^x-(strava|st(sync|pick|span|back|go|con|off))$/.test(a)){stAct(a,b);return;}
+  if(/^x-(scan|rel|rc[a-z]*)$/.test(a)){rcAct(a,b);return;}
+  if(a==="x-fitm"){fitUi.m=b.dataset.v;renderFitness();return;}
+  if(a==="x-fitt"){fitUi.t=b.dataset.v;renderFitness();return;}
+  if(a==="x-fitc"){fitUi.c=b.dataset.v;renderFitness();return;}
   if(a==="x-cmd"){runCmd(Number(b.dataset.n));return;}
   if(a==="x-close"){const d=b.closest("dialog");if(d)d.close();return;}
   if(a==="x-cats"){openCats();return;}
@@ -6152,7 +6625,7 @@ function renderSup(){
   if(keep){const n=document.getElementById(keep.id);if(n){if(n.value!==keep.v)n.value=keep.v;n.focus({preventScroll:true});try{if(keep.s!=null)n.setSelectionRange(keep.s,keep.s);}catch(e){}}}
 }
 function supStart(){
-  setupYearDrag();setupCmd();setupVz();
+  setupYearDrag();setupCmd();setupVz();setupImports();
   let rt=0;addEventListener("resize",()=>{closeMenu();clearTimeout(rt);rt=setTimeout(()=>{if(["desk","year","goals","money","fitness","work","prayer"].includes(view))renderSup();},160);});
   document.addEventListener("click",e=>{if(menuFor&&!e.target.closest("#menu")&&!(menuFor.contains&&menuFor.contains(e.target)))closeMenu();else if(menuFor&&e.target.closest("#menu [data-act]"))setTimeout(closeMenu,0);},true);
   let dragId=null;document.addEventListener("dragstart",e=>{const t=e.target.closest&&e.target.closest(".kb-t");if(t){dragId=t.dataset.id;t.classList.add("drag");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dragId);}catch(x){}}});
@@ -6161,7 +6634,7 @@ function supStart(){
   document.addEventListener("dragend",()=>{dragId=null;document.querySelectorAll(".kb-c.over,.kb-t.drag").forEach(x=>x.classList.remove("over","drag"));});
   setInterval(()=>{const t=document.getElementById("tmrT");if(t&&view==="work"&&pref("timer").at)t.textContent=timerTxt();},1000);
   setInterval(()=>{if(document.hidden)return;if(ymd(new Date())!==TODAY&&!dlg.open&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||"")){location.reload();return;}if(["desk","prayer"].includes(view)&&!dlg.open)renderSup();},60000);
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(ymd(new Date())!==TODAY&&!dlg.open){location.reload();return;}if(view==="money")capLoad();renderSup();});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(ymd(new Date())!==TODAY&&!dlg.open){location.reload();return;}if(view==="money")capLoad();if(view==="fitness"||ST.on)stLoad();renderSup();});
 }
 
 /* ---------- pages ---------- */
@@ -6186,7 +6659,7 @@ function setView(v){
   if(!viewElId(v))v="desk";if(loaded&&!hasPage(v))v="desk";if(v===view)return;const nOrd=navOrder(),sDir=view?nOrd.indexOf(v)-nOrd.indexOf(view):0;view=v;closePdf();
   Object.entries(VIEWS).forEach(([k,id])=>{document.getElementById(id).hidden=k!==v;});document.getElementById("viewCustom").hidden=!isCustom(v);
   if(isCustom(v))renderCustomPage(v);
-  lastIn[groupOf(v)]=v;closeMenu();renderNavLinks();renderSup();if(v==="money")capLoad();
+  lastIn[groupOf(v)]=v;closeMenu();renderNavLinks();renderSup();if(v==="money")capLoad();if(v==="fitness")stLoad();
   moveInd();replayEnter();slideIn(sDir);renderDock();
   if(v==="music"){renderMusic();if(spOn()&&Date.now()-SP.lastFull>60000)spRefresh(true);}
   try{document.title=(v==="desk"?"":pageName(v)+" · ")+"dash-io";}catch(e){}
